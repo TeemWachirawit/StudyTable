@@ -10,6 +10,7 @@ const MAX_CHAPTERS_PER_SUBJECT = 300;
 const MAX_BLOCKS = 500;
 const MAX_EXAMS = 200;
 const MAX_TODOS = 300;
+const MAX_PRACTICE_LOGS = 500;
 
 function isValidStudyState(state: unknown): state is StudyState {
   if (!state || typeof state !== "object") return false;
@@ -161,6 +162,42 @@ function isValidStudyState(state: unknown): state is StudyState {
         return false;
       }
       todoIds.add(t.id);
+    }
+  }
+
+  if (s.practiceLogs !== undefined) {
+    if (!Array.isArray(s.practiceLogs) || s.practiceLogs.length > MAX_PRACTICE_LOGS) return false;
+    const logIds = new Set<string>();
+    for (const p of s.practiceLogs) {
+      if (
+        !p ||
+        typeof p.id !== "string" ||
+        !p.id ||
+        p.id.length > 100 ||
+        logIds.has(p.id) ||
+        typeof p.paperId !== "string" ||
+        !p.paperId ||
+        p.paperId.length > 120 ||
+        (p.score !== null &&
+          (typeof p.score !== "number" ||
+            !Number.isFinite(p.score) ||
+            p.score < 0 ||
+            p.score > 1000)) ||
+        typeof p.maxScore !== "number" ||
+        !Number.isFinite(p.maxScore) ||
+        p.maxScore <= 0 ||
+        p.maxScore > 1000 ||
+        typeof p.practicedAt !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(p.practicedAt) ||
+        (p.customUrl !== undefined &&
+          (typeof p.customUrl !== "string" ||
+            p.customUrl.length > 500 ||
+            (p.customUrl !== "" && !/^https?:\/\//i.test(p.customUrl)))) ||
+        (p.notes !== undefined && (typeof p.notes !== "string" || p.notes.length > 2000))
+      ) {
+        return false;
+      }
+      logIds.add(p.id);
     }
   }
 

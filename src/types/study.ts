@@ -70,10 +70,25 @@ export interface DailyTodo {
   sourceBlockId?: string;
 }
 
+export interface ExamPracticeLog {
+  id: string;
+  /** Matches ExamBankSet.id, e.g. "alevel-math1-68" */
+  paperId: string;
+  /** Obtained score (0..maxScore), or null if marked done without score */
+  score: number | null;
+  maxScore: number;
+  /** YYYY-MM-DD */
+  practicedAt: string;
+  /** Optional personal PDF / Google Drive URL */
+  customUrl?: string;
+  notes?: string;
+}
+
 export interface StudyState {
   subjects: Subject[];
   blocks: StudyBlock[];
   exams: Exam[];
   todos?: DailyTodo[];
+  practiceLogs?: ExamPracticeLog[];
 }
 

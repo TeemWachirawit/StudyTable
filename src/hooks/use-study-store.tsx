@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { useSession } from "next-auth/react";
-import type { Exam, StudyBlock, StudyState } from "@/types/study";
+import type { Exam, ExamPracticeLog, StudyBlock, StudyState } from "@/types/study";
 import type { SubjectColor } from "@/lib/colors";
 import { createSeedState, uid } from "@/lib/study";
 
@@ -43,9 +43,11 @@ type Action =
   | { type: "addTodo"; date: string; subjectId: string; title: string; chapterIds?: string[] }
   | { type: "toggleTodo"; id: string }
   | { type: "toggleBlockTodo"; date: string; blockId: string; subjectId: string; title: string }
-  | { type: "deleteTodo"; id: string };
+  | { type: "deleteTodo"; id: string }
+  | { type: "savePracticeLog"; log: ExamPracticeLog }
+  | { type: "deletePracticeLog"; paperId: string };
 
-const empty: StudyState = { subjects: [], blocks: [], exams: [], todos: [] };
+const empty: StudyState = { subjects: [], blocks: [], exams: [], todos: [], practiceLogs: [] };
 
 function upsert<T extends { id: string }>(list: T[], item: T): T[] {
   return list.some((x) => x.id === item.id)
@@ -307,6 +309,22 @@ function reducer(state: StudyState, action: Action): StudyState {
       return {
         ...state,
         todos: (state.todos ?? []).filter((t) => t.id !== action.id),
+      };
+
+    case "savePracticeLog": {
+      const logs = state.practiceLogs ?? [];
+      const exists = logs.some((l) => l.paperId === action.log.paperId);
+      return {
+        ...state,
+        practiceLogs: exists
+          ? logs.map((l) => (l.paperId === action.log.paperId ? action.log : l))
+          : [...logs, action.log],
+      };
+    }
+    case "deletePracticeLog":
+      return {
+        ...state,
+        practiceLogs: (state.practiceLogs ?? []).filter((l) => l.paperId !== action.paperId),
       };
   }
 }

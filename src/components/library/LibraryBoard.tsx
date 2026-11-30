@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   BookMarked,
@@ -9,6 +10,7 @@ import {
   BookPlus,
   Check,
   CheckCircle2,
+  FileSpreadsheet,
   ListChecks,
   Search,
   X,
@@ -23,18 +25,30 @@ import {
   type LibraryCategory,
   type LibraryItem,
 } from "@/lib/library-catalog";
+import { EXAM_BANK_SUBJECTS } from "@/lib/exam-bank";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { inputClass } from "@/components/ui/field";
 import { LoadingDesk, PageHeader } from "@/components/PageHeader";
 import { LibraryPreviewModal } from "./LibraryPreviewModal";
+import { ExamBankView } from "./ExamBankView";
+
+type LibraryTab = "syllabus" | "exams";
 
 export function LibraryBoard() {
   const { state, dispatch, hydrated } = useStudyStore();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const activeTab: LibraryTab = searchParams.get("tab") === "exams" ? "exams" : "syllabus";
+
   const [category, setCategory] = useState<LibraryCategory | "all">("all");
   const [query, setQuery] = useState("");
   const [previewItem, setPreviewItem] = useState<LibraryItem | null>(null);
   const [notice, setNotice] = useState<{ title: string; detail: string } | null>(null);
+
+  const switchTab = (tab: LibraryTab) => {
+    router.replace(tab === "exams" ? "/library?tab=exams" : "/library", { scroll: false });
+  };
 
   const categoryCounts = useMemo(() => {
     const counts: Record<LibraryCategory | "all", number> = {
@@ -134,6 +148,54 @@ export function LibraryBoard() {
       {header}
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+        {/* Top Library Menu Tabs */}
+        <div
+          role="tablist"
+          aria-label="เมนูคลังความรู้"
+          className="mb-6 grid grid-cols-1 gap-2 rounded-2xl border border-line-strong bg-paper p-1.5 sm:inline-grid sm:grid-cols-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "syllabus"}
+            onClick={() => switchTab("syllabus")}
+            className={cn(
+              "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
+              activeTab === "syllabus"
+                ? "bg-sheet text-ink shadow-xs"
+                : "text-ink-soft hover:text-ink"
+            )}
+          >
+            <BookMarked className="h-4 w-4 text-terracotta" />
+            คลังเนื้อหา &amp; บทเรียน
+            <span className="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-soft">
+              {LIBRARY_CATALOG.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "exams"}
+            onClick={() => switchTab("exams")}
+            className={cn(
+              "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
+              activeTab === "exams"
+                ? "bg-sheet text-ink shadow-xs"
+                : "text-ink-soft hover:text-ink"
+            )}
+          >
+            <FileSpreadsheet className="h-4 w-4 text-plum" />
+            คลังข้อสอบ TGAT / TPAT / A-Level
+            <span className="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-soft">
+              {EXAM_BANK_SUBJECTS.length}
+            </span>
+          </button>
+        </div>
+
+        {activeTab === "exams" ? (
+          <ExamBankView />
+        ) : (
+          <>
         {/* Inline import success notice */}
         {notice && (
           <div
@@ -420,6 +482,8 @@ export function LibraryBoard() {
               );
             })}
           </div>
+        )}
+          </>
         )}
       </div>
 

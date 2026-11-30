@@ -1,30 +1,32 @@
 import { asc, eq } from "drizzle-orm";
 import { db } from "./index";
-import { chapters, dailyTodos, exams, studyBlocks, subjects } from "./schema";
+import { chapters, dailyTodos, examPracticeLogs, exams, studyBlocks, subjects } from "./schema";
 import type { StudyState } from "@/types/study";
 
 export async function getUserStudyState(userId: string): Promise<StudyState | null> {
   if (!db) return null;
 
-  const [subjectRows, chapterRows, blockRows, examRows, todoRows] = await Promise.all([
-    db
-      .select()
-      .from(subjects)
-      .where(eq(subjects.userId, userId))
-      .orderBy(asc(subjects.position), asc(subjects.createdAt)),
-    db
-      .select()
-      .from(chapters)
-      .where(eq(chapters.userId, userId))
-      .orderBy(asc(chapters.position)),
-    db.select().from(studyBlocks).where(eq(studyBlocks.userId, userId)),
-    db.select().from(exams).where(eq(exams.userId, userId)),
-    db
-      .select()
-      .from(dailyTodos)
-      .where(eq(dailyTodos.userId, userId))
-      .orderBy(asc(dailyTodos.position)),
-  ]);
+  const [subjectRows, chapterRows, blockRows, examRows, todoRows, practiceLogRows] =
+    await Promise.all([
+      db
+        .select()
+        .from(subjects)
+        .where(eq(subjects.userId, userId))
+        .orderBy(asc(subjects.position), asc(subjects.createdAt)),
+      db
+        .select()
+        .from(chapters)
+        .where(eq(chapters.userId, userId))
+        .orderBy(asc(chapters.position)),
+      db.select().from(studyBlocks).where(eq(studyBlocks.userId, userId)),
+      db.select().from(exams).where(eq(exams.userId, userId)),
+      db
+        .select()
+        .from(dailyTodos)
+        .where(eq(dailyTodos.userId, userId))
+        .orderBy(asc(dailyTodos.position)),
+      db.select().from(examPracticeLogs).where(eq(examPracticeLogs.userId, userId)),
+    ]);
 
   const chaptersBySubject = new Map<string, typeof chapterRows>();
   for (const ch of chapterRows) {
@@ -84,6 +86,15 @@ export async function getUserStudyState(userId: string): Promise<StudyState | nu
       done: t.done,
       sourceBlockId: t.sourceBlockId || undefined,
     })),
+    practiceLogs: practiceLogRows.map((p) => ({
+      id: p.id,
+      paperId: p.paperId,
+      score: p.score ?? null,
+      maxScore: p.maxScore,
+      practicedAt: p.practicedAt,
+      customUrl: p.customUrl || undefined,
+      notes: p.notes || undefined,
+    })),
   };
 }
 
@@ -91,6 +102,7 @@ export async function saveUserStudyState(userId: string, state: StudyState): Pro
   if (!db) throw new Error("DATABASE_NOT_CONFIGURED");
 
   await db.transaction(async (tx) => {
+    await tx.delete(examPracticeLogs).where(eq(examPracticeLogs.userId, userId));
     await tx.delete(dailyTodos).where(eq(dailyTodos.userId, userId));
     await tx.delete(exams).where(eq(exams.userId, userId));
     await tx.delete(studyBlocks).where(eq(studyBlocks.userId, userId));
@@ -181,6 +193,22 @@ export async function saveUserStudyState(userId: string, state: StudyState): Pro
           done: Boolean(t.done),
           sourceBlockId: t.sourceBlockId || null,
           position: idx,
+        }))
+      );
+    }
+
+    const practiceLogs = state.practiceLogs ?? [];
+    if (practiceLogs.length > 0) {
+      await tx.insert(examPracticeLogs).values(
+        practiceLogs.map((p) => ({
+          id: p.id,
+          userId,
+          paperId: p.paperId,
+          score: p.score === null || p.score === undefined ? null : Math.round(p.score),
+          maxScore: Math.max(1, Math.round(p.maxScore || 100)),
+          practicedAt: p.practicedAt,
+          customUrl: p.customUrl ?? "",
+          notes: p.notes ?? "",
         }))
       );
     }

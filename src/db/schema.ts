@@ -188,6 +188,26 @@ export const dailyTodos = pgTable(
   ]
 ).enableRLS();
 
+export const examPracticeLogs = pgTable(
+  "exam_practice_logs",
+  {
+    id: text("id").notNull(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    paperId: text("paper_id").notNull(),
+    score: integer("score"),
+    maxScore: integer("max_score").default(100).notNull(),
+    practicedAt: text("practiced_at").notNull(),
+    customUrl: text("custom_url").default("").notNull(),
+    notes: text("notes").default("").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.id] }),
+    index("exam_practice_logs_user_id_paper_id_idx").on(t.userId, t.paperId),
+  ]
+).enableRLS();
+
 export const feedbackReports = pgTable(
   "feedback_reports",
   {
@@ -212,4 +232,5 @@ export type DbChapter = typeof chapters.$inferSelect;
 export type DbStudyBlock = typeof studyBlocks.$inferSelect;
 export type DbExam = typeof exams.$inferSelect;
 export type DbDailyTodo = typeof dailyTodos.$inferSelect;
+export type DbExamPracticeLog = typeof examPracticeLogs.$inferSelect;
 export type DbFeedbackReport = typeof feedbackReports.$inferSelect;
