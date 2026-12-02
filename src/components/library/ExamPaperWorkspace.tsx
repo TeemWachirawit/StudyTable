@@ -182,15 +182,15 @@ export function ExamPaperWorkspace({
         </div>
       ) : (
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line-strong bg-sheet px-3 py-2 shadow-xs sm:px-5 print:hidden">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="text-xl leading-none select-none" aria-hidden="true">
+        <div className="flex min-w-0 max-w-[13rem] items-center gap-2 sm:max-w-[16rem] lg:max-w-sm">
+          <span className="shrink-0 text-lg leading-none select-none sm:text-xl" aria-hidden="true">
             {subject.emoji}
           </span>
           <div className="min-w-0">
             <h2 className="truncate font-display text-sm font-bold text-ink sm:text-base">
               {subject.name} · <span className="text-terracotta-deep">{paper.yearTag}</span>
             </h2>
-            <p className="hidden truncate text-[11px] text-ink-muted sm:block">
+            <p className="hidden truncate text-[11px] text-ink-muted xl:block">
               {paper.label} · {subject.questionCount} · เต็ม {subject.maxScore} คะแนน
             </p>
           </div>
@@ -278,7 +278,7 @@ export function ExamPaperWorkspace({
               )}
             >
               <FileText className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">กระดาษข้อสอบ</span>
+              <span className="hidden lg:inline">กระดาษข้อสอบ</span>
             </button>
             <button
               type="button"
@@ -289,7 +289,7 @@ export function ExamPaperWorkspace({
               )}
             >
               <FileUp className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">PDF</span>
+              <span className="hidden lg:inline">PDF</span>
             </button>
           </div>
 

@@ -191,7 +191,7 @@ export function ExamBankView() {
           </Button>
         </div>
       ) : (
-        <div className="space-y-10">
+        <div className="divide-y divide-line">
           {filteredSubjects.map((subject) => {
             const color = getSubjectColor(subject.color);
             const catMeta = EXAM_BANK_CATEGORIES.find((c) => c.id === subject.category);
@@ -201,10 +201,10 @@ export function ExamBankView() {
               <section
                 key={subject.id}
                 aria-labelledby={`exam-subject-${subject.id}`}
-                className="space-y-3.5"
+                className="space-y-4 py-8 first:pt-0 last:pb-0"
               >
                 {/* Subject Row Header */}
-                <div className="flex flex-col justify-between gap-2.5 border-b border-line pb-3 sm:flex-row sm:items-end">
+                <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
                   <div className="flex min-w-0 items-start gap-3">
                     <span
                       className={cn("mt-1 h-8 w-1.5 shrink-0 rounded-full", color.solidClass)}
@@ -270,7 +270,7 @@ export function ExamBankView() {
                 </div>
 
                 {/* Exam Cards Row */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {subject.papers.map((paper) => {
                     const log = logByPaperId.get(paper.id) ?? null;
                     const hasPdf = Boolean(resolvePaperPdfSource(paper, log));

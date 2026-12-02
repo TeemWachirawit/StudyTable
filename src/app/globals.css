@@ -2,12 +2,12 @@
 
 /* StudyTable design tokens — Clean White Productivity palette with 3 distinct soft accents */
 @theme {
-  /* Crisp white & cool neutral surfaces */
-  --color-paper: #fafbfc;
-  --color-paper-deep: #f1f4f9;
+  /* Crisp white & cool neutral surfaces (clear separation between canvas and cards) */
+  --color-paper: #f3f5f9;
+  --color-paper-deep: #e6ebf3;
   --color-sheet: #ffffff;
-  --color-line: #e5e9f0;
-  --color-line-strong: #d0d7e2;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
 
   /* High-contrast ink hierarchy */
   --color-ink: #0f172a;

@@ -71,7 +71,7 @@ export function NavLinks({ className }: { className?: string }) {
     <nav
       aria-label="หน้าหลัก"
       className={cn(
-        "hidden md:flex items-center gap-1.5 text-sm font-medium",
+        "hidden md:flex items-center gap-1 lg:gap-1.5 text-sm font-medium",
         className
       )}
     >
@@ -84,13 +84,13 @@ export function NavLinks({ className }: { className?: string }) {
             href={link.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 transition-colors",
+              "inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[13px] transition-colors lg:gap-2 lg:px-3 lg:text-sm",
               active
                 ? link.activeClass
                 : "border-transparent text-ink-soft hover:bg-paper-deep hover:text-ink"
             )}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4 shrink-0" />
             {link.label}
           </Link>
         );
@@ -230,16 +230,16 @@ export function NavbarStatusOrCta() {
 
   if (!session?.user) {
     return (
-      <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+      <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap lg:gap-2">
         <Link
           href="/signin"
-          className={buttonVariants({ variant: "ghost", size: "sm" })}
+          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "px-2.5 lg:px-3.5")}
         >
           เข้าสู่ระบบ
         </Link>
         <Link
           href="/signup"
-          className={buttonVariants({ variant: "default", size: "sm" })}
+          className={cn(buttonVariants({ variant: "default", size: "sm" }), "px-2.5 lg:px-3.5")}
         >
           สมัครสมาชิก
         </Link>
@@ -275,11 +275,11 @@ export function NavbarStatusOrCta() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-haspopup="menu"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper p-1 text-xs font-semibold whitespace-nowrap text-ink transition-colors hover:bg-paper-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta sm:gap-2 sm:py-1 sm:pr-3 sm:pl-1.5"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper p-1 text-xs font-semibold whitespace-nowrap text-ink transition-colors hover:bg-paper-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta lg:gap-2 lg:py-1 lg:pr-3 lg:pl-1.5"
           aria-label="เมนูบัญชีผู้ใช้"
         >
           <UserAvatar image={displayImage} name={displayName} size="sm" />
-          <span className="hidden max-w-32 truncate sm:inline">{displayName || session.user.email}</span>
+          <span className="hidden max-w-28 truncate lg:inline">{displayName || session.user.email}</span>
         </button>
 
         {menuOpen && (

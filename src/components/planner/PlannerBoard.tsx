@@ -543,7 +543,7 @@ export function PlannerBoard() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-ink-muted md:inline">
+            <span className="hidden text-xs text-ink-muted xl:inline">
               ลากบล็อกเพื่อย้ายเวลา · ดึงขอบล่างเพื่อปรับความยาว
             </span>
             <Button
@@ -563,7 +563,7 @@ export function PlannerBoard() {
           </div>
         </div>
 
-        <p className="mb-3 text-[11px] text-ink-muted md:hidden">
+        <p className="mb-3 text-[11px] text-ink-muted lg:hidden">
           กดค้างหรือลากที่ปุ่มจับเพื่อย้ายเวลา · ดึงแถบล่างเพื่อปรับความยาว
         </p>
 
@@ -594,11 +594,11 @@ export function PlannerBoard() {
           </div>
         )}
 
-        {/* Mobile Day Switcher */}
+        {/* Mobile & iPad Portrait Day Switcher */}
         <div
           role="group"
           aria-label="เลือกวัน"
-          className="mb-4 flex items-center gap-1 overflow-x-auto rounded-xl border border-line bg-sheet p-1.5 md:hidden"
+          className="mb-4 flex items-center gap-1 overflow-x-auto rounded-xl border border-line bg-sheet p-1.5 lg:hidden"
         >
           {DAYS_SHORT.map((short, i) => {
             const active = mobileDay === i;
@@ -639,9 +639,9 @@ export function PlannerBoard() {
           </button>
         </div>
 
-        {/* Mobile Single-Day View */}
+        {/* Mobile & iPad Portrait Single-Day View */}
         {mobileDay !== "all" && (
-          <div className="mb-4 overflow-hidden rounded-xl border border-line-strong bg-sheet shadow-xs md:hidden">
+          <div className="mb-4 overflow-hidden rounded-xl border border-line-strong bg-sheet shadow-xs lg:hidden">
             <div className="flex items-center justify-between border-b border-line bg-paper px-4 py-2.5">
               <span className="text-sm font-bold text-ink">
                 วัน{visibleDays[0].name}
@@ -859,7 +859,7 @@ export function PlannerBoard() {
           ref={scrollRef}
           className={cn(
             "max-h-[76vh] overflow-auto rounded-xl border border-line-strong bg-sheet shadow-[0_18px_40px_-28px_rgba(15,23,42,0.14)]",
-            mobileDay !== "all" && "hidden md:block"
+            mobileDay !== "all" && "hidden lg:block"
           )}
         >
           <div

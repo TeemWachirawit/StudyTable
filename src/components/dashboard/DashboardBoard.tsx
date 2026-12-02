@@ -469,7 +469,7 @@ export function DashboardBoard() {
 
         {/* ───────── 3. Interactive Data Manager ───────── */}
         <section className="rounded-2xl border border-line-strong bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)]">
-          <div className="flex flex-col justify-between gap-4 border-b border-line px-6 py-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-line px-5 py-4 sm:px-6 lg:flex-row lg:items-center">
             <div>
               <h2 className="font-display text-xl font-bold text-ink">
                 จัดการตารางเวลาและรายการสอบ
@@ -521,7 +521,7 @@ export function DashboardBoard() {
             {/* TAB 1: Study & Class Schedule Manager */}
             {activeTab === "schedule" && (
               <div className="space-y-5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {/* Day filters */}
                     <button

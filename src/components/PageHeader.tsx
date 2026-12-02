@@ -46,7 +46,7 @@ export function PageHeader({
   const style = toneStyles[tone];
   return (
     <div className="border-b border-line bg-ruled">
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pt-10 pb-8 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pt-8 pb-7 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:pt-10 lg:pb-8">
         <div className="max-w-2xl">
           <span
             className={cn(
