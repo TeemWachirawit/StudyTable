@@ -105,4 +105,15 @@ describe("exam-bank", () => {
     );
     expect(resolvePaperPdfSource(paperWithoutPdf, null)).toBeNull();
   });
+
+  it("wires official myTCAS PDF URLs for both TCAS68 and TCAS69 on all A-Level subjects", () => {
+    const alevelSubjects = EXAM_BANK_SUBJECTS.filter((s) => s.category === "alevel");
+    expect(alevelSubjects.length).toBe(9);
+    for (const s of alevelSubjects) {
+      const p69 = s.papers.find((p) => p.id === `${s.id}-69`);
+      const p68 = s.papers.find((p) => p.id === `${s.id}-68`);
+      expect(p69?.pdfUrl).toMatch(/^https:\/\/assets\.mytcas\.com\/69\/answer\/tcas69-.+-a-level\.pdf$/);
+      expect(p68?.pdfUrl).toMatch(/^https:\/\/assets\.mytcas\.com\/68\/answer\/tcas68-.+-a-level\.pdf$/);
+    }
+  });
 });

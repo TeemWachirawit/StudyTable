@@ -92,8 +92,21 @@ const TCAS69_PDF_BY_SUBJECT: Record<string, string> = {
   "alevel-sci": "https://assets.mytcas.com/69/answer/tcas69-sci-a-level.pdf",
 };
 
+const TCAS68_PDF_BY_SUBJECT: Record<string, string> = {
+  "alevel-math1": "https://assets.mytcas.com/68/answer/tcas68-math1-a-level.pdf",
+  "alevel-math2": "https://assets.mytcas.com/68/answer/tcas68-math2-a-level.pdf",
+  "alevel-physics": "https://assets.mytcas.com/68/answer/tcas68-phy-a-level.pdf",
+  "alevel-chem": "https://assets.mytcas.com/68/answer/tcas68-chem-a-level.pdf",
+  "alevel-bio": "https://assets.mytcas.com/68/answer/tcas68-bio-a-level.pdf",
+  "alevel-eng": "https://assets.mytcas.com/68/answer/tcas68-eng-a-level.pdf",
+  "alevel-thai": "https://assets.mytcas.com/68/answer/tcas68-thai-a-level.pdf",
+  "alevel-social": "https://assets.mytcas.com/68/answer/tcas68-soc-a-level.pdf",
+  "alevel-sci": "https://assets.mytcas.com/68/answer/tcas68-sci-a-level.pdf",
+};
+
 function makeStandardPapers(prefix: string): ExamBankPaper[] {
   const pdf69 = TCAS69_PDF_BY_SUBJECT[prefix];
+  const pdf68 = TCAS68_PDF_BY_SUBJECT[prefix];
   return [
     {
       id: `${prefix}-69`,
@@ -102,7 +115,13 @@ function makeStandardPapers(prefix: string): ExamBankPaper[] {
       examType: pdf69 ? "past" : "mock",
       pdfUrl: pdf69,
     },
-    { id: `${prefix}-68`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 68", yearTag: "ปี 68", examType: "past" },
+    {
+      id: `${prefix}-68`,
+      label: pdf68 ? "ข้อสอบพร้อมเฉลยจริง TCAS68 (ทปอ.)" : "ชุดข้อสอบ / แนวข้อสอบ ปี 68",
+      yearTag: "ปี 68",
+      examType: pdf68 ? "past" : "mock",
+      pdfUrl: pdf68,
+    },
     { id: `${prefix}-67`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 67", yearTag: "ปี 67", examType: "past" },
     { id: `${prefix}-66`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 66", yearTag: "ปี 66", examType: "past" },
     {
