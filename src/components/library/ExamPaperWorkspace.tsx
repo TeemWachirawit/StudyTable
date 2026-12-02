@@ -30,6 +30,7 @@ import {
 } from "@/lib/exam-bank";
 import { cn } from "@/lib/utils";
 import type { ExamPracticeLog } from "@/types/study";
+import { PdfCanvasViewer } from "./PdfCanvasViewer";
 
 interface Props {
   subject: ExamBankSubject;
@@ -657,14 +658,24 @@ export function ExamPaperWorkspace({
                 </div>
               )}
 
-              {iframePdfUrl ? (
-                <div className="relative min-h-0 flex-1 bg-zinc-900">
-                  <iframe
-                    src={iframePdfUrl}
-                    title={`PDF ข้อสอบ ${subject.name} ${paper.yearTag}`}
-                    className="h-full w-full border-0"
-                  />
-                </div>
+              {activePdfUrl ? (
+                activePdfUrl.includes("drive.google.com") ? (
+                  <div className="relative min-h-0 flex-1 bg-zinc-900">
+                    <iframe
+                      src={iframePdfUrl ?? activePdfUrl}
+                      title={`PDF ข้อสอบ ${subject.name} ${paper.yearTag}`}
+                      className="h-full w-full border-0"
+                    />
+                  </div>
+                ) : (
+                  <div className="min-h-0 flex-1">
+                    <PdfCanvasViewer
+                      url={activePdfUrl}
+                      title={`${subject.code} · ${paper.yearTag}`}
+                      isBlob={Boolean(localPdfUrl)}
+                    />
+                  </div>
+                )
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line-strong bg-sheet px-6 py-16 text-center">
                   <FileUp className="h-10 w-10 text-terracotta/80" />
