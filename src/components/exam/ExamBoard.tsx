@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BookPlus, Check, Clock, GraduationCap, Pencil, Plus } from "lucide-react";
+import { Check, Clock, GraduationCap, Pencil, Plus } from "lucide-react";
 import { useStudyStore } from "@/hooks/use-study-store";
 import { getSubjectColor } from "@/lib/colors";
 import { daysUntil, examReadiness, formatThaiDate, toISODate, uid } from "@/lib/study";
@@ -12,7 +12,6 @@ import { LoadingDesk, PageHeader } from "@/components/PageHeader";
 import type { Exam, Subject } from "@/types/study";
 import { ExamEditor } from "./ExamEditor";
 import { TcasExamModal } from "./TcasExamModal";
-import { SubjectEditor } from "@/components/table/SubjectEditor";
 
 const DEK_COHORT_STORAGE_KEY = "studytable:dek-cohort";
 
@@ -26,7 +25,6 @@ function urgencyStyle(days: number) {
 export function ExamBoard() {
   const { state, dispatch, hydrated } = useStudyStore();
   const [draft, setDraft] = useState<Exam | null>(null);
-  const [addingSubject, setAddingSubject] = useState(false);
   const [tcasOpen, setTcasOpen] = useState(false);
   const [dekYear, setDekYear] = useState<number>(DEFAULT_DEK_YEAR);
   const [tcasNotice, setTcasNotice] = useState<string | null>(null);
@@ -106,9 +104,6 @@ export function ExamBoard() {
       actions={
         hydrated ? (
           <>
-            <Button variant="outline" size="sm" onClick={() => setAddingSubject(true)}>
-              <BookPlus className="h-4 w-4" /> เพิ่มวิชา
-            </Button>
             <Button variant="outline" size="sm" onClick={() => setTcasOpen(true)}>
               <GraduationCap className="h-4 w-4" /> เพิ่มสอบ TCAS
             </Button>
@@ -168,37 +163,29 @@ export function ExamBoard() {
           />
         ) : (
           <>
-            {/* Quick summary stats strip */}
+            {/* Compact summary metrics strip */}
             {stats && (
-              <dl className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-                  <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-line bg-sheet px-5 py-3 shadow-2xs">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                  <span className="inline-flex items-center gap-2 text-ink-soft">
                     <span className="h-2 w-2 rounded-full bg-mustard" aria-hidden="true" />
-                    การสอบถัดไป
-                  </dt>
-                  <dd className="mt-1.5 font-mono text-2xl font-semibold text-ink sm:text-3xl">
-                    {stats.nextDays === 0 ? "วันนี้" : `อีก ${stats.nextDays} วัน`}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-                  <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
+                    การสอบถัดไป{" "}
+                    <strong className="font-mono text-base text-ink">
+                      {stats.nextDays === 0 ? "วันนี้" : `อีก ${stats.nextDays} วัน`}
+                    </strong>
+                  </span>
+                  <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 text-ink-soft">
                     <span className="h-2 w-2 rounded-full bg-sage" aria-hidden="true" />
-                    ความพร้อมเฉลี่ย
-                  </dt>
-                  <dd className="mt-1.5 font-mono text-2xl font-semibold text-ink sm:text-3xl">
-                    {stats.avgReadiness}%
-                  </dd>
+                    ความพร้อมเฉลี่ย{" "}
+                    <strong className="font-mono text-base text-ink">{stats.avgReadiness}%</strong>
+                  </span>
                 </div>
-                <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-                  <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
-                    <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
-                    การสอบที่รออยู่
-                  </dt>
-                  <dd className="mt-1.5 font-mono text-2xl font-semibold text-ink sm:text-3xl">
-                    {stats.totalUpcoming} วิชา
-                  </dd>
-                </div>
-              </dl>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+                  <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
+                  รอสอบ {stats.totalUpcoming} วิชา
+                </span>
+              </div>
             )}
 
             <div className="mb-4 flex items-center justify-between">
@@ -263,17 +250,6 @@ export function ExamBoard() {
           onDelete={(id) => {
             dispatch({ type: "deleteExam", id });
             setDraft(null);
-          }}
-        />
-      )}
-
-      {addingSubject && (
-        <SubjectEditor
-          subject={null}
-          onClose={() => setAddingSubject(false)}
-          onSave={(name, color, emoji) => {
-            dispatch({ type: "saveSubject", name, color, emoji });
-            setAddingSubject(false);
           }}
         />
       )}

@@ -152,7 +152,7 @@ export function LibraryBoard() {
         <div
           role="tablist"
           aria-label="เมนูคลังความรู้"
-          className="mb-6 grid grid-cols-1 gap-2 rounded-2xl border border-line-strong bg-paper p-1.5 sm:inline-grid sm:grid-cols-2"
+          className="mb-6 grid grid-cols-1 gap-1.5 rounded-2xl bg-paper-deep/80 p-1.5 sm:inline-grid sm:grid-cols-2"
         >
           <button
             type="button"
@@ -234,7 +234,7 @@ export function LibraryBoard() {
         )}
 
         {/* Search & Category Filter */}
-        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-line-strong bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-line bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="กรองตามหมวดหมู่ข้อสอบ"

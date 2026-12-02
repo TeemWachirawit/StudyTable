@@ -8,7 +8,6 @@ import {
   ExternalLink,
   FileText,
   Search,
-  Trophy,
   X,
 } from "lucide-react";
 import { useStudyStore } from "@/hooks/use-study-store";
@@ -17,7 +16,6 @@ import {
   EXAM_BANK_CATEGORIES,
   EXAM_BANK_SUBJECTS,
   filterExamBankSubjects,
-  getExamBankStats,
   resolvePaperPdfSource,
   type ExamBankCategory,
   type ExamBankPaper,
@@ -62,56 +60,47 @@ export function ExamBankView() {
     [category, query]
   );
 
-  const stats = useMemo(
-    () => getExamBankStats(EXAM_BANK_SUBJECTS, practiceLogs),
-    [practiceLogs]
-  );
+  const catalogSummary = useMemo(() => {
+    let totalPapers = 0;
+    let officialPdfCount = 0;
+    for (const s of EXAM_BANK_SUBJECTS) {
+      totalPapers += s.papers.length;
+      for (const p of s.papers) {
+        if (p.pdfUrl) officialPdfCount += 1;
+      }
+    }
+    return {
+      totalSubjects: EXAM_BANK_SUBJECTS.length,
+      totalPapers,
+      officialPdfCount,
+    };
+  }, []);
 
   return (
     <div>
-      {/* Stats Strip */}
-      <dl className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-          <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-sage" aria-hidden="true" />
-            ฝึกทำข้อสอบแล้ว
-          </dt>
-          <dd className="mt-1.5 font-mono text-2xl font-semibold text-ink sm:text-3xl">
-            {stats.practicedCount}
-            <span className="text-sm font-normal text-ink-muted">/{stats.totalPapers} ชุด</span>
-          </dd>
+      {/* Compact Catalog Summary + Filter & Search Bar */}
+      <div className="mb-8 space-y-3 rounded-2xl border border-line bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 text-xs text-ink-soft">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              ทั้งหมด <strong className="font-mono text-ink">{catalogSummary.totalSubjects}</strong> วิชา
+            </span>
+            <span className="hidden h-3 w-px bg-line sm:inline-block" aria-hidden="true" />
+            <span>
+              ชุดข้อสอบ <strong className="font-mono text-ink">{catalogSummary.totalPapers}</strong> ชุด
+            </span>
+            <span className="hidden h-3 w-px bg-line sm:inline-block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-terracotta-deep">
+              <span className="h-1.5 w-1.5 rounded-full bg-terracotta" aria-hidden="true" />
+              PDF จริงพร้อมเฉลย <strong className="font-mono">{catalogSummary.officialPdfCount}</strong> ชุด (TCAS69)
+            </span>
+          </div>
+          <span className="hidden text-[11px] text-ink-muted md:inline">
+            กดที่การ์ดข้อสอบเพื่อเปิด PDF เต็มจอพร้อมนาฬิกาจับเวลา
+          </span>
         </div>
 
-        <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-          <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
-            คะแนนเฉลี่ยรวม
-          </dt>
-          <dd className="mt-1.5 font-mono text-2xl font-semibold text-ink sm:text-3xl">
-            {stats.avgPct !== null ? `${stats.avgPct}%` : "–"}
-          </dd>
-        </div>
-
-        <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-          <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-mustard" aria-hidden="true" />
-            คะแนนสูงสุดที่เคยทำได้
-          </dt>
-          <dd className="mt-1.5 flex items-center gap-2 font-mono text-2xl font-semibold text-ink sm:text-3xl">
-            {stats.bestPct !== null ? (
-              <>
-                <Trophy className="h-5 w-5 text-mustard" />
-                {stats.bestPct}%
-              </>
-            ) : (
-              "–"
-            )}
-          </dd>
-        </div>
-      </dl>
-
-      {/* Filter & Search Bar */}
-      <div className="mb-8 flex flex-col gap-3 rounded-xl border border-line-strong bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="group"
           aria-label="กรองหมวดคลังข้อสอบ"
@@ -171,6 +160,7 @@ export function ExamBankView() {
               <X className="h-3.5 w-3.5" />
             </button>
           )}
+        </div>
         </div>
       </div>
 

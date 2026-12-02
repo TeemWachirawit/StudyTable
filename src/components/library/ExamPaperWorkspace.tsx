@@ -54,10 +54,10 @@ export function ExamPaperWorkspace({
   const [mode, setMode] = useState<WorkspaceMode>(initialEmbed ? "pdf" : "paper");
   const [zoom, setZoom] = useState<number>(100);
 
-  // Countdown timer (real exam duration)
+  // Countdown timer (real exam duration — paused by default until user starts)
   const initialSeconds = subject.durationMinutes * 60;
   const [secondsLeft, setSecondsLeft] = useState(initialSeconds);
-  const [running, setRunning] = useState(true);
+  const [running, setRunning] = useState(false);
 
   // Paper mode interactive answers
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -181,13 +181,13 @@ export function ExamPaperWorkspace({
           </button>
         </div>
       ) : (
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line-strong bg-sheet px-3 py-2 shadow-xs sm:px-5 print:hidden">
-        <div className="flex min-w-0 max-w-[13rem] items-center gap-2 sm:max-w-[16rem] lg:max-w-sm">
-          <span className="shrink-0 text-lg leading-none select-none sm:text-xl" aria-hidden="true">
+      <header className="flex flex-nowrap items-center justify-between gap-2 border-b border-line bg-sheet px-2.5 py-2 shadow-xs sm:px-5 print:hidden">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-[16rem] sm:flex-initial lg:max-w-sm">
+          <span className="shrink-0 text-base leading-none select-none sm:text-xl" aria-hidden="true">
             {subject.emoji}
           </span>
           <div className="min-w-0">
-            <h2 className="truncate font-display text-sm font-bold text-ink sm:text-base">
+            <h2 className="truncate font-display text-xs font-bold text-ink sm:text-base">
               {subject.name} · <span className="text-terracotta-deep">{paper.yearTag}</span>
             </h2>
             <p className="hidden truncate text-[11px] text-ink-muted xl:block">
@@ -199,25 +199,25 @@ export function ExamPaperWorkspace({
         {/* Center: Live Countdown Timer */}
         <div
           className={cn(
-            "flex items-center gap-2 rounded-xl border px-3 py-1",
+            "flex shrink-0 items-center gap-1.5 rounded-xl border px-2 py-1 sm:gap-2 sm:px-3",
             secondsLeft === 0
               ? "border-danger/40 bg-danger-tint text-danger-deep"
               : isLowTime
                 ? "border-mustard/50 bg-mustard-tint text-mustard-deep"
-                : "border-line-strong bg-paper text-ink"
+                : "border-line bg-paper text-ink"
           )}
         >
-          <Timer className="h-4 w-4 shrink-0 text-terracotta" />
-          <span className="font-mono text-base font-bold tracking-tight sm:text-lg">
+          <Timer className="hidden h-4 w-4 shrink-0 text-terracotta sm:block" />
+          <span className="font-mono text-sm font-bold tracking-tight sm:text-lg">
             {formatClock(secondsLeft)}
           </span>
-          <div className="ml-1 flex items-center gap-1 border-l border-line pl-2">
+          <div className="flex items-center gap-1 border-l border-line pl-1.5 sm:ml-1 sm:pl-2">
             <button
               type="button"
               onClick={() => setRunning((r) => !r)}
               disabled={secondsLeft === 0}
-              className="inline-flex h-7 items-center gap-1 rounded-lg bg-terracotta px-2.5 text-xs font-semibold text-sheet transition-opacity hover:opacity-90 disabled:opacity-40"
-              aria-label={running ? "หยุดเวลาชั่วคราว" : "เริ่มจับเวลาต่อ"}
+              className="inline-flex h-7 items-center gap-1 rounded-lg bg-terracotta px-2 text-xs font-semibold text-sheet transition-opacity hover:opacity-90 disabled:opacity-40 sm:px-2.5"
+              aria-label={running ? "หยุดเวลาชั่วคราว" : "เริ่มจับเวลา"}
             >
               {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span className="hidden sm:inline">{running ? "พัก" : "เริ่ม"}</span>
@@ -228,7 +228,7 @@ export function ExamPaperWorkspace({
                 setRunning(false);
                 setSecondsLeft(initialSeconds);
               }}
-              className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-paper-deep hover:text-ink"
+              className="hidden rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-paper-deep hover:text-ink sm:inline-flex"
               aria-label="รีเซ็ตเวลาสอบ"
               title="รีเซ็ตเวลาสอบ"
             >
@@ -238,21 +238,21 @@ export function ExamPaperWorkspace({
         </div>
 
         {/* Right: Mode Toggle + PDF Controls + Hide Bar + Close */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {mode === "pdf" && activePdfUrl && (
             <>
               <button
                 type="button"
                 onClick={() => setShowPdfControls((v) => !v)}
                 className={cn(
-                  "inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors",
+                  "inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition-colors sm:px-2.5",
                   showPdfControls
                     ? "border-terracotta/40 bg-terracotta-tint text-terracotta-deep"
                     : "border-line bg-paper text-ink-soft hover:bg-paper-deep hover:text-ink"
                 )}
               >
                 <FileUp className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">เปลี่ยน PDF</span>
+                <span className="hidden md:inline">เปลี่ยน PDF</span>
               </button>
               {!localPdfUrl && (
                 <a
@@ -260,7 +260,7 @@ export function ExamPaperWorkspace({
                   target="_blank"
                   rel="noopener noreferrer"
                   title="เปิดไฟล์ PDF ในแท็บใหม่"
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-paper px-2 text-xs font-semibold text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink"
+                  className="hidden h-8 items-center gap-1 rounded-lg border border-line bg-paper px-2 text-xs font-semibold text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink sm:inline-flex"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -268,7 +268,7 @@ export function ExamPaperWorkspace({
             </>
           )}
 
-          <div className="flex items-center rounded-lg border border-line bg-paper p-0.5 text-xs">
+          <div className="hidden items-center rounded-lg bg-paper-deep/80 p-0.5 text-xs sm:flex">
             <button
               type="button"
               onClick={() => setMode("paper")}

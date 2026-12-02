@@ -85,8 +85,8 @@ const pillars = [
     id: "library",
     href: "/library",
     icon: Library,
-    tag: "Library",
-    summary: "คลังบทเรียน TGAT, TPAT, A-Level และ ม.ปลาย หยิบเข้า Table ได้ทันที",
+    tag: "Library & ข้อสอบ",
+    summary: "คลังบทเรียน + ข้อสอบจริง TCAS69 พร้อมเฉลย PDF เปิดอ่านและจับเวลาได้ทันที",
     tone: {
       iconWrap: "bg-indigo-tint text-indigo-deep border-indigo/25",
       cardHover: "hover:bg-indigo-tint/40",
@@ -188,7 +188,7 @@ export default function LandingPage() {
         <div className="mb-16 max-w-2xl">
           <p className="font-mono text-xs font-semibold tracking-widest text-terracotta uppercase">Productivity System</p>
           <h2 className="mt-3 font-display text-3xl leading-snug font-bold text-ink sm:text-4xl">
-            สามพื้นที่ทำงานที่เชื่อมถึงกัน ตั้งแต่วางแผนจนถึงวันสอบ
+            พื้นที่ทำงานที่เชื่อมถึงกัน ตั้งแต่วางแผน ฝึกข้อสอบ จนถึงวันสอบ
           </h2>
         </div>
 

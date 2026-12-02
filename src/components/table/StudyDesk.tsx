@@ -118,18 +118,30 @@ export function StudyDesk() {
     <>
       {header}
 
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
         {state.subjects.length > 0 && (
-          <dl className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat label="ความคืบหน้ารวม" value={`${totals.pct}%`} dotClass="bg-terracotta" />
-            <Stat label="บทที่อ่านจบแล้ว" value={`${totals.done}/${totals.total}`} dotClass="bg-sage" />
-            <Stat
-              label="เวลาอ่านสะสมรวม"
-              value={formatStudySeconds(totals.totalStudySeconds)}
-              dotClass="bg-plum"
-            />
-            <Stat label="วิชาบนโต๊ะเรียน" value={String(state.subjects.length)} dotClass="bg-mustard" />
-          </dl>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-line bg-sheet px-5 py-3 shadow-2xs">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+              <span className="inline-flex items-center gap-2 text-ink-soft">
+                <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
+                ความคืบหน้ารวม <strong className="font-mono text-base text-ink">{totals.pct}%</strong>
+              </span>
+              <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 text-ink-soft">
+                <span className="h-2 w-2 rounded-full bg-sage" aria-hidden="true" />
+                อ่านจบ <strong className="font-mono text-base text-ink">{totals.done}/{totals.total}</strong> บท
+              </span>
+              <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 text-ink-soft">
+                <span className="h-2 w-2 rounded-full bg-plum" aria-hidden="true" />
+                เวลาสะสม <strong className="font-mono text-base text-ink">{formatStudySeconds(totals.totalStudySeconds)}</strong>
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
+              <span className="h-2 w-2 rounded-full bg-mustard" aria-hidden="true" />
+              {state.subjects.length} วิชาบนโต๊ะ
+            </span>
+          </div>
         )}
 
         {state.subjects.length > 0 && (
@@ -199,26 +211,6 @@ export function StudyDesk() {
   );
 }
 
-function Stat({
-  label,
-  value,
-  dotClass,
-}: {
-  label: string;
-  value: string;
-  dotClass: string;
-}) {
-  return (
-    <div className="rounded-xl border border-line-strong bg-sheet px-5 py-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)]">
-      <dt className="flex items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
-        <span className={cn("h-2 w-2 rounded-full", dotClass)} aria-hidden="true" />
-        {label}
-      </dt>
-      <dd className="mt-1.5 font-mono text-2xl font-semibold text-ink sm:text-3xl">{value}</dd>
-    </div>
-  );
-}
-
 function SubjectPanel({
   subject,
   isPinned,
@@ -272,10 +264,10 @@ function SubjectPanel({
     <section
       aria-labelledby={`subject-${subject.id}`}
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)]",
+        "flex flex-col overflow-hidden rounded-2xl border bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.1)]",
         isPinned
           ? "border-terracotta/60 ring-2 ring-terracotta/30"
-          : "border-line-strong"
+          : "border-line"
       )}
     >
       <div className={cn("h-1.5", color.solidClass)} style={color.solidStyle} />

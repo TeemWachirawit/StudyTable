@@ -30,7 +30,7 @@ export function TodayTodoCard({ compact = false }: Props) {
   const [newTitle, setNewTitle] = useState("");
   const [selectedSubjectId, setSelectedSubjectId] = useState("");
   const [selectedChapterIds, setSelectedChapterIds] = useState<string[]>([]);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(compact);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const today = useMemo(() => new Date(), []);
@@ -91,7 +91,7 @@ export function TodayTodoCard({ compact = false }: Props) {
   return (
     <section
       aria-labelledby="today-todo-heading"
-      className="rounded-2xl border border-line-strong bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)]"
+      className="rounded-2xl border border-line bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.1)]"
     >
       {/* Header */}
       <div

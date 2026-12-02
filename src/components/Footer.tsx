@@ -1,8 +1,40 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MessageSquareWarning } from "lucide-react";
 import { Logo } from "./Navbar";
 
+const PUBLIC_ROUTES = new Set([
+  "/",
+  "/signin",
+  "/signup",
+  "/forgot-password",
+  "/reset-password",
+  "/feedback",
+]);
+
 export function Footer() {
+  const pathname = usePathname();
+  const isPublic = PUBLIC_ROUTES.has(pathname);
+
+  if (!isPublic) {
+    return (
+      <footer className="border-t border-line/70 bg-paper">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-8">
+          <p>© {new Date().getFullYear()} StudyTable</p>
+          <Link
+            href="/feedback"
+            className="inline-flex items-center gap-1.5 font-medium text-ink-soft transition-colors hover:text-terracotta-deep"
+          >
+            <MessageSquareWarning className="h-3.5 w-3.5 text-terracotta" />
+            แจ้งบั๊ก / Feedback
+          </Link>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="border-t border-line bg-sheet">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">

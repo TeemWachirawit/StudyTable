@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import {
   BookOpenCheck,
-  BookPlus,
   CalendarDays,
   Clock,
   GraduationCap,
@@ -162,14 +161,9 @@ export function DashboardBoard() {
       description="ดูแผนภูมิสัดส่วนชั่วโมงเรียน ความคืบหน้าแต่ละรายวิชา และจัดการตารางเวลาหรือวันสอบได้ในหน้าเดียว"
       actions={
         hydrated ? (
-          <>
-            <Button variant="outline" size="sm" onClick={() => setEditingSubject("new")}>
-              <BookPlus className="h-4 w-4" /> เพิ่มวิชา
-            </Button>
-            <Button size="sm" onClick={() => openNewBlock("study")}>
-              <Plus className="h-4 w-4" /> เพิ่มช่วงเวลา
-            </Button>
-          </>
+          <Button size="sm" onClick={() => openNewBlock("study")}>
+            <Plus className="h-4 w-4" /> เพิ่มช่วงเวลา
+          </Button>
         ) : undefined
       }
     />
@@ -235,7 +229,7 @@ export function DashboardBoard() {
         {/* ───────── 2. Visual Analytics Charts ───────── */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Chart A: Donut Chart — Study Hours Share by Subject */}
-          <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line-strong bg-sheet p-5 shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)] sm:p-6">
+          <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-sheet p-5 shadow-[0_12px_28px_-22px_rgba(15,23,42,0.1)] sm:p-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-terracotta uppercase">
@@ -345,7 +339,7 @@ export function DashboardBoard() {
           </section>
 
           {/* Chart B: Subject Progress Comparison & Exam Readiness */}
-          <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line-strong bg-sheet p-5 shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)] sm:p-6">
+          <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-sheet p-5 shadow-[0_12px_28px_-22px_rgba(15,23,42,0.1)] sm:p-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-sage uppercase">
@@ -468,7 +462,7 @@ export function DashboardBoard() {
         </div>
 
         {/* ───────── 3. Interactive Data Manager ───────── */}
-        <section className="rounded-2xl border border-line-strong bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)]">
+        <section className="rounded-2xl border border-line bg-sheet shadow-[0_12px_28px_-22px_rgba(15,23,42,0.1)]">
           <div className="flex flex-col justify-between gap-4 border-b border-line px-5 py-4 sm:px-6 lg:flex-row lg:items-center">
             <div>
               <h2 className="font-display text-xl font-bold text-ink">
@@ -482,7 +476,7 @@ export function DashboardBoard() {
             <div
               role="tablist"
               aria-label="หมวดหมู่ข้อมูล"
-              className="flex flex-wrap gap-1.5 rounded-xl border border-line bg-paper p-1"
+              className="flex flex-wrap gap-1 rounded-xl bg-paper-deep/80 p-1"
             >
               <button
                 type="button"

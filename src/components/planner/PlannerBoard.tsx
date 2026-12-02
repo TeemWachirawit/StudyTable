@@ -382,10 +382,11 @@ export function PlannerBoard() {
       actions={
         hydrated ? (
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => setAddingSubject(true)}>
-              <BookPlus className="h-4 w-4" /> เพิ่มวิชา
-            </Button>
-            {state.subjects.length > 0 && (
+            {state.subjects.length === 0 ? (
+              <Button size="sm" onClick={() => setAddingSubject(true)}>
+                <BookPlus className="h-4 w-4" /> เพิ่มวิชาแรก
+              </Button>
+            ) : (
               <>
                 <Button
                   variant="outline"
@@ -466,38 +467,18 @@ export function PlannerBoard() {
     <>
       {header}
 
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
-        {/* Today's Study To-Do */}
-        <div className="mb-5">
+      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+        {/* Today's Study To-Do (collapsed by default on Planner so timetable appears above the fold) */}
+        <div className="mb-4">
           <TodayTodoCard compact />
         </div>
 
-        {/* summary statistics */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-sheet px-4 py-3 shadow-2xs">
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-ink-soft">
-            <p>
-              รวม <span className="font-mono text-base font-semibold text-ink">{totalHours}</span>{" "}
-              ชม./สัปดาห์
-            </p>
-            <span className="hidden h-3.5 w-px bg-line sm:inline-block" />
-            <p className="flex items-center gap-1.5 text-xs">
-              <GraduationCap className="h-3.5 w-3.5 text-terracotta" />
-              เรียน: <span className="font-mono font-semibold text-ink">{classHours}</span> ชม.
-            </p>
-            <span className="hidden h-3.5 w-px bg-line sm:inline-block" />
-            <p className="flex items-center gap-1.5 text-xs">
-              <BookOpen className="h-3.5 w-3.5 text-sage" />
-              อ่านหนังสือ: <span className="font-mono font-semibold text-ink">{studyHours}</span> ชม.
-            </p>
-          </div>
-        </div>
-
-        {/* View Filter & Export PNG */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        {/* Unified Toolbar: View Filter + Compact Hours Summary + Export PNG */}
+        <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-line bg-sheet px-4 py-3 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="กรองประเภทตาราง"
-            className="flex items-center gap-1 rounded-xl border border-line bg-paper p-1 text-xs"
+            className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-paper-deep/80 p-1 text-xs"
           >
             <button
               type="button"
@@ -506,7 +487,7 @@ export function PlannerBoard() {
               className={cn(
                 "rounded-lg px-3 py-1.5 font-medium transition-colors",
                 filterType === "all"
-                  ? "border border-line bg-sheet font-semibold text-ink shadow-2xs"
+                  ? "bg-sheet font-semibold text-ink shadow-xs"
                   : "text-ink-soft hover:text-ink"
               )}
             >
@@ -519,7 +500,7 @@ export function PlannerBoard() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors",
                 filterType === "class"
-                  ? "border border-line bg-sheet font-semibold text-terracotta-deep shadow-2xs"
+                  ? "bg-sheet font-semibold text-terracotta-deep shadow-xs"
                   : "text-ink-soft hover:text-ink"
               )}
             >
@@ -533,18 +514,32 @@ export function PlannerBoard() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors",
                 filterType === "study"
-                  ? "border border-line bg-sheet font-semibold text-sage-deep shadow-2xs"
+                  ? "bg-sheet font-semibold text-sage-deep shadow-xs"
                   : "text-ink-soft hover:text-ink"
               )}
             >
               <BookOpen className="h-3.5 w-3.5 text-sage" />
-              ตารางอ่านหนังสือ ({studyBlocksList.length})
+              ตารางอ่าน ({studyBlocksList.length})
             </button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 lg:justify-end">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
+              <span>
+                รวม <strong className="font-mono text-ink">{totalHours}</strong> ชม.
+              </span>
+              <span className="h-3 w-px bg-line" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1">
+                <GraduationCap className="h-3.5 w-3.5 text-terracotta" />
+                <strong className="font-mono text-ink">{classHours}</strong>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <BookOpen className="h-3.5 w-3.5 text-sage" />
+                <strong className="font-mono text-ink">{studyHours}</strong>
+              </span>
+            </div>
             <span className="hidden text-xs text-ink-muted xl:inline">
-              ลากบล็อกเพื่อย้ายเวลา · ดึงขอบล่างเพื่อปรับความยาว
+              · ลากย้าย/ดึงขอบล่างได้
             </span>
             <Button
               variant="outline"
