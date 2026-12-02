@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import {
+  ArrowUpRight,
   Check,
   Clock,
   ExternalLink,
   FileText,
   Search,
-  Sparkles,
   Trophy,
   X,
 } from "lucide-react";
@@ -18,6 +18,7 @@ import {
   EXAM_BANK_SUBJECTS,
   filterExamBankSubjects,
   getExamBankStats,
+  resolvePaperPdfSource,
   type ExamBankCategory,
   type ExamBankPaper,
   type ExamBankSubject,
@@ -26,18 +27,16 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { inputClass } from "@/components/ui/field";
 import type { ExamPracticeLog } from "@/types/study";
-import { PracticeExamModal } from "./PracticeExamModal";
-import { MiniQuizModal } from "./MiniQuizModal";
+import { ExamPaperWorkspace } from "./ExamPaperWorkspace";
 
 export function ExamBankView() {
-  const { state, dispatch } = useStudyStore();
+  const { state } = useStudyStore();
   const [category, setCategory] = useState<ExamBankCategory | "all">("all");
   const [query, setQuery] = useState("");
   const [activePaper, setActivePaper] = useState<{
     subject: ExamBankSubject;
     paper: ExamBankPaper;
   } | null>(null);
-  const [quizSubject, setQuizSubject] = useState<ExamBankSubject | null>(null);
 
   const practiceLogs = state.practiceLogs ?? [];
   const logByPaperId = useMemo(
@@ -112,7 +111,7 @@ export function ExamBankView() {
       </dl>
 
       {/* Filter & Search Bar */}
-      <div className="mb-6 flex flex-col gap-3 rounded-xl border border-line-strong bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="mb-8 flex flex-col gap-3 rounded-xl border border-line-strong bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] lg:flex-row lg:items-center lg:justify-between">
         <div
           role="group"
           aria-label="กรองหมวดคลังข้อสอบ"
@@ -158,7 +157,7 @@ export function ExamBankView() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="ค้นหาวิชาข้อสอบ เช่น TGAT2, TPAT3, ฟิสิกส์..."
+            placeholder="ค้นหาวิชาหรือชุดข้อสอบ เช่น TGAT2, ฟิสิกส์..."
             aria-label="ค้นหาวิชาในคลังข้อสอบ"
             className={cn(inputClass, "h-9 pl-9 pr-8 text-sm")}
           />
@@ -175,7 +174,7 @@ export function ExamBankView() {
         </div>
       </div>
 
-      {/* Exam Subject Cards */}
+      {/* Subject Shelf Rows (1 row per subject, PDF-style Exam Cards underneath) */}
       {filteredSubjects.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line-strong bg-sheet px-6 py-16 text-center">
           <p className="font-display text-lg font-bold text-ink">ไม่พบวิชาข้อสอบที่ค้นหา</p>
@@ -192,143 +191,196 @@ export function ExamBankView() {
           </Button>
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="space-y-10">
           {filteredSubjects.map((subject) => {
             const color = getSubjectColor(subject.color);
             const catMeta = EXAM_BANK_CATEGORIES.find((c) => c.id === subject.category);
             const doneCount = subject.papers.filter((p) => logByPaperId.has(p.id)).length;
 
             return (
-              <article
+              <section
                 key={subject.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-line-strong bg-sheet shadow-[0_10px_26px_-22px_rgba(15,23,42,0.14)]"
+                aria-labelledby={`exam-subject-${subject.id}`}
+                className="space-y-3.5"
               >
-                <div className={cn("h-1.5", color.solidClass)} style={color.solidStyle} />
-                <div className="flex flex-1 flex-col p-5">
-                  {/* Top metadata badges */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      {catMeta && (
-                        <span
-                          className={cn(
-                            "rounded-full border px-2 py-0.5 text-[11px] font-semibold",
-                            catMeta.badgeClass
-                          )}
-                        >
-                          {catMeta.label}
+                {/* Subject Row Header */}
+                <div className="flex flex-col justify-between gap-2.5 border-b border-line pb-3 sm:flex-row sm:items-end">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <span
+                      className={cn("mt-1 h-8 w-1.5 shrink-0 rounded-full", color.solidClass)}
+                      style={color.solidStyle}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xl leading-none select-none" aria-hidden="true">
+                          {subject.emoji}
                         </span>
-                      )}
-                      <span className="rounded-md bg-paper-deep px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink-soft">
-                        {subject.code}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-muted">
-                        <Clock className="h-3 w-3" /> {subject.durationMinutes} นาที
-                      </span>
-                    </div>
-                    <span className="font-mono text-[11px] font-semibold text-ink-muted">
-                      ทำแล้ว {doneCount}/{subject.papers.length} ชุด
-                    </span>
-                  </div>
-
-                  {/* Title & description */}
-                  <div className="mt-3 flex items-start gap-2.5">
-                    <span className="mt-0.5 text-2xl leading-none select-none" aria-hidden="true">
-                      {subject.emoji}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h2 className="font-display text-lg leading-snug font-bold text-ink">
-                        {subject.name}
-                      </h2>
-                      <p className="mt-0.5 text-xs text-ink-soft">{subject.description}</p>
-                      <p className="mt-1 text-[11px] text-ink-muted">
-                        {subject.questionCount} · เต็ม {subject.maxScore} คะแนน
+                        <h2
+                          id={`exam-subject-${subject.id}`}
+                          className="font-display text-lg font-bold text-ink sm:text-xl"
+                        >
+                          {subject.name}
+                        </h2>
+                        {catMeta && (
+                          <span
+                            className={cn(
+                              "rounded-full border px-2 py-0.5 text-[11px] font-semibold",
+                              catMeta.badgeClass
+                            )}
+                          >
+                            {catMeta.label}
+                          </span>
+                        )}
+                        <span className="rounded-md bg-paper-deep px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink-soft">
+                          {subject.code}
+                        </span>
+                      </div>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-muted">
+                        <span className="text-ink-soft">{subject.description}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1 font-mono">
+                          <Clock className="h-3 w-3" /> {subject.durationMinutes} นาที
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono">
+                          {subject.questionCount} ({subject.maxScore} คะแนน)
+                        </span>
                       </p>
                     </div>
                   </div>
 
-                  {/* Quick action: Interactive Mini-Quiz + Verified Resource Links */}
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <Button
-                      size="sm"
-                      onClick={() => setQuizSubject(subject)}
-                      className="h-8 gap-1.5 text-xs"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      ฝึกทำโจทย์จำลอง ({subject.quizQuestions.length} ข้อ)
-                    </Button>
-                    {subject.resourceLinks.map((res) => (
+                  <div className="flex shrink-0 flex-wrap items-center gap-2 pl-4 sm:pl-0">
+                    <span className="font-mono text-xs font-semibold text-ink-muted">
+                      ทำแล้ว <strong className="text-ink">{doneCount}</strong>/{subject.papers.length} ชุด
+                    </span>
+                    {subject.resourceLinks.slice(0, 2).map((res) => (
                       <a
                         key={res.url}
                         href={res.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-paper px-2.5 text-xs font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+                        className="inline-flex items-center gap-1 rounded-lg border border-line bg-sheet px-2.5 py-1 text-[11px] font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
                       >
                         {res.label}
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     ))}
                   </div>
-
-                  {/* Yearly Papers Tracker */}
-                  <div className="mt-4 border-t border-line pt-3.5">
-                    <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-ink-muted">
-                      <FileText className="h-3.5 w-3.5" />
-                      ชุดข้อสอบรายปี (คลิกเพื่อจับเวลา / บันทึกคะแนน)
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {subject.papers.map((paper) => {
-                        const log = logByPaperId.get(paper.id);
-                        return (
-                          <button
-                            key={paper.id}
-                            type="button"
-                            onClick={() => setActivePaper({ subject, paper })}
-                            className={cn(
-                              "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta",
-                              log
-                                ? "border-sage/40 bg-sage-tint text-sage-deep hover:bg-sage-tint/80"
-                                : "border-line-strong bg-paper text-ink-soft hover:border-terracotta/45 hover:bg-terracotta-tint/35 hover:text-ink"
-                            )}
-                          >
-                            {log && <Check className="h-3 w-3 shrink-0" strokeWidth={3} />}
-                            <span>{paper.yearTag}</span>
-                            {log && log.score !== null && (
-                              <span className="rounded bg-sheet/80 px-1 font-mono text-[11px] font-bold text-sage-deep">
-                                {log.score}/{log.maxScore}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
                 </div>
-              </article>
+
+                {/* Exam Cards Row */}
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  {subject.papers.map((paper) => {
+                    const log = logByPaperId.get(paper.id) ?? null;
+                    const hasPdf = Boolean(resolvePaperPdfSource(paper, log));
+
+                    return (
+                      <button
+                        key={paper.id}
+                        type="button"
+                        onClick={() => setActivePaper({ subject, paper })}
+                        className={cn(
+                          "group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-sheet text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta",
+                          log
+                            ? "border-sage/45 shadow-[0_8px_20px_-18px_rgba(13,148,136,0.35)]"
+                            : "border-line-strong shadow-[0_8px_20px_-18px_rgba(15,23,42,0.14)] hover:border-terracotta/50"
+                        )}
+                      >
+                        {/* Top color accent bar */}
+                        <div className={cn("h-1 w-full", color.solidClass)} style={color.solidStyle} />
+
+                        {/* PDF-style miniature paper preview */}
+                        <div className="flex flex-1 flex-col p-3.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <span
+                              className={cn(
+                                "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
+                                hasPdf
+                                  ? "border-terracotta/30 bg-terracotta-tint text-terracotta-deep"
+                                  : paper.isOfficialBlueprint
+                                    ? "border-mustard/35 bg-mustard-tint text-mustard-deep"
+                                    : "border-line bg-paper text-ink-soft group-hover:border-terracotta/30 group-hover:text-terracotta-deep"
+                              )}
+                            >
+                              <FileText className="h-4.5 w-4.5" />
+                            </span>
+
+                            <span
+                              className={cn(
+                                "rounded-md px-1.5 py-0.5 font-mono text-[11px] leading-none font-bold",
+                                hasPdf
+                                  ? "bg-terracotta-tint text-terracotta-deep"
+                                  : paper.isOfficialBlueprint
+                                    ? "bg-mustard-tint text-mustard-deep"
+                                    : "bg-paper-deep text-ink-muted"
+                              )}
+                            >
+                              {hasPdf ? "PDF" : paper.isOfficialBlueprint ? "ทปอ." : "Mock"}
+                            </span>
+                          </div>
+
+                          <div className="mt-3">
+                            <p className="font-display text-base leading-tight font-bold text-ink group-hover:text-terracotta-deep">
+                              {paper.yearTag}
+                            </p>
+                            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-ink-soft">
+                              {paper.label}
+                            </p>
+                          </div>
+
+                          {/* Subtle paper lines decoration */}
+                          <div className="mt-3 space-y-1 opacity-40" aria-hidden="true">
+                            <div className="h-1 w-4/5 rounded-full bg-line-strong" />
+                            <div className="h-1 w-3/5 rounded-full bg-line" />
+                          </div>
+                        </div>
+
+                        {/* Bottom footer status */}
+                        <div
+                          className={cn(
+                            "flex items-center justify-between gap-1.5 border-t px-3.5 py-2 text-[11px] font-semibold",
+                            log
+                              ? "border-sage/25 bg-sage-tint/60 text-sage-deep"
+                              : "border-line bg-paper/70 text-ink-muted group-hover:bg-terracotta-tint/40 group-hover:text-terracotta-deep"
+                          )}
+                        >
+                          {log ? (
+                            <>
+                              <span className="inline-flex items-center gap-1">
+                                <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} />
+                                ทำแล้ว
+                              </span>
+                              {log.score !== null && (
+                                <span className="font-mono font-bold">
+                                  {log.score}/{log.maxScore}
+                                </span>
+                              )}
+                            </>
+                          ) : (
+                            <>
+                              <span>เปิดข้อสอบ</span>
+                              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
             );
           })}
         </div>
       )}
 
       {activePaper && (
-        <PracticeExamModal
+        <ExamPaperWorkspace
           subject={activePaper.subject}
           paper={activePaper.paper}
           existingLog={logByPaperId.get(activePaper.paper.id) ?? null}
           onClose={() => setActivePaper(null)}
-          onSave={(log) => {
-            dispatch({ type: "savePracticeLog", log });
-            setActivePaper(null);
-          }}
-          onDelete={(paperId) => {
-            dispatch({ type: "deletePracticeLog", paperId });
-            setActivePaper(null);
-          }}
         />
-      )}
-
-      {quizSubject && (
-        <MiniQuizModal subject={quizSubject} onClose={() => setQuizSubject(null)} />
       )}
     </div>
   );

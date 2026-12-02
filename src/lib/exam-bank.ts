@@ -33,12 +33,17 @@ export interface ExamResourceLink {
   url: string;
 }
 
+export type ExamPaperType = "blueprint" | "past" | "mock";
+
 export interface ExamBankPaper {
   /** Unique paper ID stored in ExamPracticeLog.paperId */
   id: string;
   label: string;
   yearTag: string;
+  examType?: ExamPaperType;
   isOfficialBlueprint?: boolean;
+  /** Optional static PDF path under /exams/<file>.pdf or https:// URL */
+  pdfUrl?: string;
 }
 
 export interface QuizQuestion {
@@ -75,13 +80,38 @@ const MONKEY_URL = "https://www.monkeyeveryday.com";
 const SMARTMATHPRO_URL = "https://online.smartmathpro.com";
 const RATHCENTER_URL = "https://www.rathcenter.com";
 
+const TCAS69_PDF_BY_SUBJECT: Record<string, string> = {
+  "alevel-math1": "https://assets.mytcas.com/69/answer/tcas69-math1-a-level.pdf",
+  "alevel-math2": "https://assets.mytcas.com/69/answer/tcas69-math2-a-level.pdf",
+  "alevel-physics": "https://assets.mytcas.com/69/answer/tcas69-phy-a-level.pdf",
+  "alevel-chem": "https://assets.mytcas.com/69/answer/tcas69-chem-a-level.pdf",
+  "alevel-bio": "https://assets.mytcas.com/69/answer/tcas69-bio-a-level.pdf",
+  "alevel-eng": "https://assets.mytcas.com/69/answer/tcas69-eng-a-level.pdf",
+  "alevel-thai": "https://assets.mytcas.com/69/answer/tcas69-thai-a-level.pdf",
+  "alevel-social": "https://assets.mytcas.com/69/answer/tcas69-soc-a-level.pdf",
+  "alevel-sci": "https://assets.mytcas.com/69/answer/tcas69-sci-a-level.pdf",
+};
+
 function makeStandardPapers(prefix: string): ExamBankPaper[] {
+  const pdf69 = TCAS69_PDF_BY_SUBJECT[prefix];
   return [
-    { id: `${prefix}-bp`, label: "Blueprint & ตัวอย่างข้อสอบ ทปอ.", yearTag: "Blueprint", isOfficialBlueprint: true },
-    { id: `${prefix}-66`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 66", yearTag: "ปี 66" },
-    { id: `${prefix}-67`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 67", yearTag: "ปี 67" },
-    { id: `${prefix}-68`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 68", yearTag: "ปี 68" },
-    { id: `${prefix}-69`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 69", yearTag: "ปี 69" },
+    {
+      id: `${prefix}-69`,
+      label: pdf69 ? "ข้อสอบพร้อมเฉลยจริง TCAS69 (ทปอ.)" : "ชุดข้อสอบ / แนวข้อสอบ ปี 69",
+      yearTag: "ปี 69",
+      examType: pdf69 ? "past" : "mock",
+      pdfUrl: pdf69,
+    },
+    { id: `${prefix}-68`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 68", yearTag: "ปี 68", examType: "past" },
+    { id: `${prefix}-67`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 67", yearTag: "ปี 67", examType: "past" },
+    { id: `${prefix}-66`, label: "ชุดข้อสอบ / แนวข้อสอบ ปี 66", yearTag: "ปี 66", examType: "past" },
+    {
+      id: `${prefix}-bp`,
+      label: "Blueprint & ตัวอย่างข้อสอบ ทปอ.",
+      yearTag: "Blueprint",
+      examType: "blueprint",
+      isOfficialBlueprint: true,
+    },
   ];
 }
 
@@ -933,7 +963,10 @@ export function filterExamBankSubjects(
     return (
       normalizeTitle(item.name).includes(q) ||
       normalizeTitle(item.code).includes(q) ||
-      normalizeTitle(item.description).includes(q)
+      normalizeTitle(item.description).includes(q) ||
+      item.papers.some(
+        (p) => normalizeTitle(p.label).includes(q) || normalizeTitle(p.yearTag).includes(q)
+      )
     );
   });
 }
@@ -969,4 +1002,50 @@ export function getExamBankStats(
     avgPct,
     bestPct,
   };
+}
+
+/**
+ * Converts a user-supplied PDF / Google Drive URL or safe local `/exams/*.pdf` path
+ * into an iframe-embeddable URL. Returns null if empty or unsafe.
+ */
+export function toEmbeddablePdfUrl(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+
+  // Allow safe static local PDFs served from public/exams/
+  if (trimmed.startsWith("/exams/")) {
+    if (trimmed.includes("..") || trimmed.includes("\\") || trimmed.startsWith("//")) {
+      return null;
+    }
+    return trimmed;
+  }
+
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+
+  // Convert Google Drive share links:
+  // https://drive.google.com/file/d/<FILE_ID>/view?... -> https://drive.google.com/file/d/<FILE_ID>/preview
+  const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveMatch?.[1]) {
+    return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+  }
+
+  return trimmed;
+}
+
+/**
+ * Resolves the active PDF URL for an exam paper.
+ * Priority: user's saved customUrl > static paper.pdfUrl > null (falls back to built-in A4 paper).
+ */
+export function resolvePaperPdfSource(
+  paper: ExamBankPaper,
+  existingLog: ExamPracticeLog | null
+): string | null {
+  if (existingLog?.customUrl) {
+    const userUrl = toEmbeddablePdfUrl(existingLog.customUrl);
+    if (userUrl) return userUrl;
+  }
+  if (paper.pdfUrl) {
+    return toEmbeddablePdfUrl(paper.pdfUrl);
+  }
+  return null;
 }

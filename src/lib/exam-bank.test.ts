@@ -3,6 +3,9 @@ import {
   EXAM_BANK_SUBJECTS,
   filterExamBankSubjects,
   getExamBankStats,
+  resolvePaperPdfSource,
+  toEmbeddablePdfUrl,
+  type ExamBankPaper,
 } from "./exam-bank";
 import type { ExamPracticeLog } from "@/types/study";
 
@@ -60,5 +63,46 @@ describe("exam-bank", () => {
     expect(stats.scoredCount).toBe(2);
     expect(stats.avgPct).toBe(70);
     expect(stats.bestPct).toBe(80);
+  });
+
+  it("converts Google Drive links and safe local /exams/ paths to embeddable URLs and rejects unsafe schemes", () => {
+    expect(
+      toEmbeddablePdfUrl("https://drive.google.com/file/d/1AbCdEfGh123/view?usp=sharing")
+    ).toBe("https://drive.google.com/file/d/1AbCdEfGh123/preview");
+    expect(toEmbeddablePdfUrl("https://example.com/exam.pdf")).toBe("https://example.com/exam.pdf");
+    expect(toEmbeddablePdfUrl("/exams/tgat1-68.pdf")).toBe("/exams/tgat1-68.pdf");
+    expect(toEmbeddablePdfUrl("/exams/../secret.pdf")).toBeNull();
+    expect(toEmbeddablePdfUrl("javascript:alert(1)")).toBeNull();
+    expect(toEmbeddablePdfUrl("")).toBeNull();
+  });
+
+  it("resolves paper PDF source with user customUrl taking priority over static paper.pdfUrl", () => {
+    const paperWithStaticPdf: ExamBankPaper = {
+      id: "tgat1-68",
+      label: "ชุดข้อสอบ ปี 68",
+      yearTag: "ปี 68",
+      examType: "past",
+      pdfUrl: "/exams/tgat1-68.pdf",
+    };
+    const paperWithoutPdf: ExamBankPaper = {
+      id: "tgat1-69",
+      label: "ชุดข้อสอบ ปี 69",
+      yearTag: "ปี 69",
+      examType: "mock",
+    };
+    const logWithDrive: ExamPracticeLog = {
+      id: "log-1",
+      paperId: "tgat1-68",
+      score: 75,
+      maxScore: 100,
+      practicedAt: "2026-12-01",
+      customUrl: "https://drive.google.com/file/d/XYZ987/view",
+    };
+
+    expect(resolvePaperPdfSource(paperWithStaticPdf, null)).toBe("/exams/tgat1-68.pdf");
+    expect(resolvePaperPdfSource(paperWithStaticPdf, logWithDrive)).toBe(
+      "https://drive.google.com/file/d/XYZ987/preview"
+    );
+    expect(resolvePaperPdfSource(paperWithoutPdf, null)).toBeNull();
   });
 });
