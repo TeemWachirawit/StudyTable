@@ -119,6 +119,17 @@ export function ResetPasswordForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Bind browser password managers to the exact email being reset */}
+          <input
+            type="email"
+            name="username"
+            autoComplete="username"
+            value={email}
+            readOnly
+            tabIndex={-1}
+            aria-hidden="true"
+            className="sr-only"
+          />
           <Field label="รหัสผ่านใหม่" htmlFor="reset-password" hint="อย่างน้อย 6 ตัวอักษร">
             <div className="relative">
               <Lock className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-muted" />
