@@ -118,30 +118,30 @@ export function StudyDesk() {
     <>
       {header}
 
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-6">
         {state.subjects.length > 0 && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-line bg-sheet px-5 py-3 shadow-2xs">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-              <span className="inline-flex items-center gap-2 text-ink-soft">
-                <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
-                ความคืบหน้ารวม <strong className="font-mono text-base text-ink">{totals.pct}%</strong>
-              </span>
-              <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
-              <span className="inline-flex items-center gap-2 text-ink-soft">
-                <span className="h-2 w-2 rounded-full bg-sage" aria-hidden="true" />
-                อ่านจบ <strong className="font-mono text-base text-ink">{totals.done}/{totals.total}</strong> บท
-              </span>
-              <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
-              <span className="inline-flex items-center gap-2 text-ink-soft">
-                <span className="h-2 w-2 rounded-full bg-plum" aria-hidden="true" />
-                เวลาสะสม <strong className="font-mono text-base text-ink">{formatStudySeconds(totals.totalStudySeconds)}</strong>
-              </span>
+          <dl className="mb-4 grid grid-cols-4 divide-x divide-line rounded-2xl border border-line bg-sheet py-2.5 text-center shadow-2xs sm:mb-5 sm:py-3">
+            <div className="px-1.5 sm:px-4">
+              <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">ความคืบหน้า</dt>
+              <dd className="mt-0.5 font-mono text-base font-bold text-terracotta-deep sm:text-xl">{totals.pct}%</dd>
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
-              <span className="h-2 w-2 rounded-full bg-mustard" aria-hidden="true" />
-              {state.subjects.length} วิชาบนโต๊ะ
-            </span>
-          </div>
+            <div className="px-1.5 sm:px-4">
+              <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">อ่านจบ</dt>
+              <dd className="mt-0.5 font-mono text-base font-bold text-ink sm:text-xl">
+                {totals.done}<span className="text-xs font-normal text-ink-muted">/{totals.total}</span>
+              </dd>
+            </div>
+            <div className="px-1.5 sm:px-4">
+              <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">เวลาสะสม</dt>
+              <dd className="mt-0.5 truncate font-mono text-sm font-bold text-ink sm:text-xl">
+                {formatStudySeconds(totals.totalStudySeconds)}
+              </dd>
+            </div>
+            <div className="px-1.5 sm:px-4">
+              <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">วิชา</dt>
+              <dd className="mt-0.5 font-mono text-base font-bold text-ink sm:text-xl">{state.subjects.length}</dd>
+            </div>
+          </dl>
         )}
 
         {state.subjects.length > 0 && (
@@ -288,23 +288,23 @@ function SubjectPanel({
       )}
       <div
         onClick={() => setExpanded((v) => !v)}
-        className="cursor-pointer px-5 pt-4 pb-5 transition-colors hover:bg-paper/50"
+        className="cursor-pointer px-4 py-3.5 transition-colors hover:bg-paper/50 sm:px-5 sm:pt-4 sm:pb-5"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               {subject.emoji ? (
-                <span className="text-xl leading-none select-none" role="img" aria-label={subject.name}>
+                <span className="shrink-0 text-lg leading-none select-none sm:text-xl" role="img" aria-label={subject.name}>
                   {subject.emoji}
                 </span>
               ) : (
                 <span
-                  className={cn("h-2.5 w-2.5 rounded-full", color.solidClass)}
+                  className={cn("h-2.5 w-2.5 shrink-0 rounded-full", color.solidClass)}
                   style={color.solidStyle}
                   aria-hidden="true"
                 />
               )}
-              <h2 id={`subject-${subject.id}`} className="font-display text-xl font-bold text-ink">
+              <h2 id={`subject-${subject.id}`} className="truncate font-display text-lg font-bold text-ink sm:text-xl">
                 {subject.name}
               </h2>
             </div>
@@ -349,7 +349,7 @@ function SubjectPanel({
               aria-label={`จับเวลาโฟกัสวิชา ${subject.name}`}
             >
               <Timer className="h-3.5 w-3.5" />
-              โฟกัส
+              <span className="hidden sm:inline">โฟกัส</span>
             </button>
             <button
               type="button"

@@ -95,33 +95,49 @@ export function TodayTodoCard({ compact = false }: Props) {
     >
       {/* Header */}
       <div
+        onClick={compact ? () => setCollapsed((c) => !c) : undefined}
         className={cn(
-          "flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6",
+          "flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4",
+          compact && "cursor-pointer select-none",
           !collapsed && "border-b border-line"
         )}
       >
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-terracotta uppercase">
-              <ListTodo className="h-3.5 w-3.5" />
-              Today&apos;s To-Do
-            </span>
-            <span className="rounded-full bg-paper-deep px-2 py-0.5 text-[11px] font-medium text-ink-soft">
-              {todayLabel}
-            </span>
-          </div>
-          <h2 id="today-todo-heading" className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">
-            วันนี้ต้องอ่านอะไรบ้าง
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-soft">
-            รวมตารางอ่านของวันนี้และรายการที่เพิ่มเอง · เลือกได้หลายบท และกดที่วิชาเพื่อเปิดขึ้นบนสุดในหน้า Table
-          </p>
+        <div className="min-w-0 flex-1">
+          {collapsed ? (
+            <div className="flex items-center gap-2">
+              <ListTodo className="h-4 w-4 shrink-0 text-terracotta" />
+              <h2 id="today-todo-heading" className="truncate font-display text-sm font-bold text-ink sm:text-base">
+                วันนี้ต้องอ่านอะไรบ้าง
+              </h2>
+              <span className="hidden rounded-full bg-paper-deep px-2 py-0.5 text-[11px] font-medium text-ink-soft sm:inline">
+                {todayLabel}
+              </span>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-terracotta uppercase">
+                  <ListTodo className="h-3.5 w-3.5" />
+                  Today&apos;s To-Do
+                </span>
+                <span className="rounded-full bg-paper-deep px-2 py-0.5 text-[11px] font-medium text-ink-soft">
+                  {todayLabel}
+                </span>
+              </div>
+              <h2 id="today-todo-heading" className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">
+                วันนี้ต้องอ่านอะไรบ้าง
+              </h2>
+              <p className="mt-0.5 hidden text-xs text-ink-soft sm:block">
+                รวมตารางอ่านของวันนี้และรายการที่เพิ่มเอง · เลือกได้หลายบท และกดที่วิชาเพื่อเปิดขึ้นบนสุดในหน้า Table
+              </p>
+            </>
+          )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3" onClick={(e) => e.stopPropagation()}>
           {total > 0 && (
-            <div className="flex items-center gap-2.5">
-              <div className="text-right">
+            <div className="flex items-center gap-2">
+              <div className="hidden text-right sm:block">
                 <p className="font-mono text-xs font-semibold text-ink">
                   {done}/{total} เสร็จแล้ว
                 </p>
@@ -144,13 +160,13 @@ export function TodayTodoCard({ compact = false }: Props) {
               </div>
               <span
                 className={cn(
-                  "rounded-lg px-2 py-1 font-mono text-xs font-bold",
+                  "rounded-lg px-2 py-0.5 font-mono text-xs font-bold sm:py-1",
                   pct === 100
                     ? "bg-sage-tint text-sage-deep"
                     : "bg-terracotta-tint text-terracotta-deep"
                 )}
               >
-                {pct}%
+                {collapsed ? `${done}/${total}` : `${pct}%`}
               </span>
             </div>
           )}

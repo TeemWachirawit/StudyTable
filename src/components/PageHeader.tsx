@@ -45,20 +45,20 @@ export function PageHeader({
 }) {
   const style = toneStyles[tone];
   return (
-    <div className="border-b border-line bg-ruled">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-5 pb-5 sm:gap-5 sm:px-8 sm:pt-8 sm:pb-7 lg:flex-row lg:items-end lg:justify-between lg:pt-10 lg:pb-8">
+    <div className="border-b border-line bg-sheet md:bg-ruled">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:gap-5 sm:px-8 sm:pt-8 sm:pb-7 lg:flex-row lg:items-end lg:justify-between lg:pt-10 lg:pb-8">
         <div className="max-w-2xl">
           <span
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-semibold tracking-wider uppercase",
+              "hidden items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-semibold tracking-wider uppercase sm:inline-flex",
               style.badge
             )}
           >
             <span className={cn("h-1.5 w-1.5 rounded-full", style.dot)} aria-hidden="true" />
             {eyebrow}
           </span>
-          <h1 className="mt-2.5 font-display text-2xl leading-snug font-bold text-ink sm:mt-3 sm:text-4xl">{title}</h1>
-          <p className="mt-1.5 text-sm text-ink-soft sm:mt-2 sm:text-base">{description}</p>
+          <h1 className="font-display text-xl leading-snug font-bold text-ink sm:mt-3 sm:text-4xl">{title}</h1>
+          <p className="mt-1.5 hidden text-sm text-ink-soft sm:block sm:mt-2 sm:text-base">{description}</p>
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>

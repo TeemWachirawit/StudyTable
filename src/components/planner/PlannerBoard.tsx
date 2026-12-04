@@ -467,25 +467,25 @@ export function PlannerBoard() {
     <>
       {header}
 
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-6">
         {/* Today's Study To-Do (collapsed by default on Planner so timetable appears above the fold) */}
-        <div className="mb-4">
+        <div className="mb-3 sm:mb-4">
           <TodayTodoCard compact />
         </div>
 
         {/* Unified Toolbar: View Filter + Compact Hours Summary + Export PNG */}
-        <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-line bg-sheet px-4 py-3 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-3 flex flex-col gap-2.5 rounded-2xl border border-line bg-sheet p-3 shadow-2xs sm:mb-4 sm:px-4 sm:py-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="กรองประเภทตาราง"
-            className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-paper-deep/80 p-1 text-xs"
+            className="grid w-full grid-cols-3 gap-1 rounded-xl bg-paper-deep/80 p-1 text-xs lg:inline-flex lg:w-auto"
           >
             <button
               type="button"
               aria-pressed={filterType === "all"}
               onClick={() => setFilterType("all")}
               className={cn(
-                "rounded-lg px-3 py-1.5 font-medium transition-colors",
+                "inline-flex items-center justify-center rounded-lg px-2 py-1.5 font-medium transition-colors sm:px-3",
                 filterType === "all"
                   ? "bg-sheet font-semibold text-ink shadow-xs"
                   : "text-ink-soft hover:text-ink"
@@ -498,28 +498,30 @@ export function PlannerBoard() {
               aria-pressed={filterType === "class"}
               onClick={() => setFilterType("class")}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors",
+                "inline-flex items-center justify-center gap-1 rounded-lg px-2 py-1.5 font-medium transition-colors sm:gap-1.5 sm:px-3",
                 filterType === "class"
                   ? "bg-sheet font-semibold text-terracotta-deep shadow-xs"
                   : "text-ink-soft hover:text-ink"
               )}
             >
-              <GraduationCap className="h-3.5 w-3.5 text-terracotta" />
-              ตารางเรียน ({classBlocks.length})
+              <GraduationCap className="h-3.5 w-3.5 shrink-0 text-terracotta" />
+              <span className="sm:hidden">เรียน ({classBlocks.length})</span>
+              <span className="hidden sm:inline">ตารางเรียน ({classBlocks.length})</span>
             </button>
             <button
               type="button"
               aria-pressed={filterType === "study"}
               onClick={() => setFilterType("study")}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition-colors",
+                "inline-flex items-center justify-center gap-1 rounded-lg px-2 py-1.5 font-medium transition-colors sm:gap-1.5 sm:px-3",
                 filterType === "study"
                   ? "bg-sheet font-semibold text-sage-deep shadow-xs"
                   : "text-ink-soft hover:text-ink"
               )}
             >
-              <BookOpen className="h-3.5 w-3.5 text-sage" />
-              ตารางอ่าน ({studyBlocksList.length})
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-sage" />
+              <span className="sm:hidden">อ่าน ({studyBlocksList.length})</span>
+              <span className="hidden sm:inline">ตารางอ่าน ({studyBlocksList.length})</span>
             </button>
           </div>
 
@@ -558,7 +560,7 @@ export function PlannerBoard() {
           </div>
         </div>
 
-        <p className="mb-3 text-[11px] text-ink-muted lg:hidden">
+        <p className="mb-3 hidden text-[11px] text-ink-muted sm:block lg:hidden">
           กดค้างหรือลากที่ปุ่มจับเพื่อย้ายเวลา · ดึงแถบล่างเพื่อปรับความยาว
         </p>
 

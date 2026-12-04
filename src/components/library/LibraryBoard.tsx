@@ -125,7 +125,10 @@ export function LibraryBoard() {
       description="รวบรวมโครงสร้างข้อสอบ TGAT, TPAT, A-Level และบทเรียน ม.ปลาย เลือกหยิบวิชาหรือบทที่ต้องการแล้วจะขึ้นบนหน้า Table อัตโนมัติ"
       actions={
         hydrated ? (
-          <Link href="/table" className={buttonVariants({ variant: "outline", size: "sm" })}>
+          <Link
+            href="/table"
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden md:inline-flex")}
+          >
             <BookOpen className="h-4 w-4 text-sage" />
             ไปที่หน้า Table ({state.subjects.length} วิชา)
           </Link>
@@ -147,12 +150,12 @@ export function LibraryBoard() {
     <>
       {header}
 
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-8">
         {/* Top Library Menu Tabs */}
         <div
           role="tablist"
           aria-label="เมนูคลังความรู้"
-          className="mb-6 grid grid-cols-1 gap-1.5 rounded-2xl bg-paper-deep/80 p-1.5 sm:inline-grid sm:grid-cols-2"
+          className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-paper-deep/80 p-1 sm:mb-6 sm:inline-grid sm:gap-1.5 sm:p-1.5"
         >
           <button
             type="button"
@@ -160,15 +163,16 @@ export function LibraryBoard() {
             aria-selected={activeTab === "syllabus"}
             onClick={() => switchTab("syllabus")}
             className={cn(
-              "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
+              "inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm",
               activeTab === "syllabus"
                 ? "bg-sheet text-ink shadow-xs"
                 : "text-ink-soft hover:text-ink"
             )}
           >
-            <BookMarked className="h-4 w-4 text-terracotta" />
-            คลังเนื้อหา &amp; บทเรียน
-            <span className="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-soft">
+            <BookMarked className="h-4 w-4 shrink-0 text-terracotta" />
+            <span className="sm:hidden">บทเรียน</span>
+            <span className="hidden sm:inline">คลังเนื้อหา &amp; บทเรียน</span>
+            <span className="rounded-full bg-paper-deep px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink-soft sm:px-2">
               {LIBRARY_CATALOG.length}
             </span>
           </button>
@@ -178,15 +182,16 @@ export function LibraryBoard() {
             aria-selected={activeTab === "exams"}
             onClick={() => switchTab("exams")}
             className={cn(
-              "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
+              "inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm",
               activeTab === "exams"
                 ? "bg-sheet text-ink shadow-xs"
                 : "text-ink-soft hover:text-ink"
             )}
           >
-            <FileSpreadsheet className="h-4 w-4 text-plum" />
-            คลังข้อสอบ TGAT / TPAT / A-Level
-            <span className="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-soft">
+            <FileSpreadsheet className="h-4 w-4 shrink-0 text-plum" />
+            <span className="sm:hidden">คลังข้อสอบ</span>
+            <span className="hidden sm:inline">คลังข้อสอบ TGAT / TPAT / A-Level</span>
+            <span className="rounded-full bg-paper-deep px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink-soft sm:px-2">
               {EXAM_BANK_SUBJECTS.length}
             </span>
           </button>
@@ -234,18 +239,18 @@ export function LibraryBoard() {
         )}
 
         {/* Search & Category Filter */}
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-line bg-sheet p-4 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-4 flex flex-col gap-2.5 rounded-2xl border border-line bg-sheet p-3 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.1)] sm:mb-6 sm:gap-3 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="กรองตามหมวดหมู่ข้อสอบ"
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
           >
             <button
               type="button"
               aria-pressed={category === "all"}
               onClick={() => setCategory("all")}
               className={cn(
-                "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
+                "shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
                 category === "all"
                   ? "border-ink bg-ink text-sheet shadow-2xs"
                   : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-ink"
@@ -262,7 +267,7 @@ export function LibraryBoard() {
                   aria-pressed={active}
                   onClick={() => setCategory(cat.id)}
                   className={cn(
-                    "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
+                    "shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
                     active
                       ? cn(cat.badgeClass, "shadow-2xs")
                       : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-ink"

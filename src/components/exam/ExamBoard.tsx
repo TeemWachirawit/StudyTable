@@ -129,7 +129,7 @@ export function ExamBoard() {
     <>
       {header}
 
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-8">
         {tcasNotice && (
           <div
             role="status"
@@ -165,27 +165,26 @@ export function ExamBoard() {
           <>
             {/* Compact summary metrics strip */}
             {stats && (
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-line bg-sheet px-5 py-3 shadow-2xs">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-                  <span className="inline-flex items-center gap-2 text-ink-soft">
-                    <span className="h-2 w-2 rounded-full bg-mustard" aria-hidden="true" />
-                    การสอบถัดไป{" "}
-                    <strong className="font-mono text-base text-ink">
-                      {stats.nextDays === 0 ? "วันนี้" : `อีก ${stats.nextDays} วัน`}
-                    </strong>
-                  </span>
-                  <span className="hidden h-3.5 w-px bg-line sm:inline-block" aria-hidden="true" />
-                  <span className="inline-flex items-center gap-2 text-ink-soft">
-                    <span className="h-2 w-2 rounded-full bg-sage" aria-hidden="true" />
-                    ความพร้อมเฉลี่ย{" "}
-                    <strong className="font-mono text-base text-ink">{stats.avgReadiness}%</strong>
-                  </span>
+              <dl className="mb-5 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-sheet py-2.5 text-center shadow-2xs sm:mb-6 sm:py-3">
+                <div className="px-2 sm:px-4">
+                  <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">การสอบถัดไป</dt>
+                  <dd className="mt-0.5 font-mono text-base font-bold text-mustard-deep sm:text-xl">
+                    {stats.nextDays === 0 ? "วันนี้" : `${stats.nextDays} วัน`}
+                  </dd>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted">
-                  <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
-                  รอสอบ {stats.totalUpcoming} วิชา
-                </span>
-              </div>
+                <div className="px-2 sm:px-4">
+                  <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">ความพร้อมเฉลี่ย</dt>
+                  <dd className="mt-0.5 font-mono text-base font-bold text-sage-deep sm:text-xl">
+                    {stats.avgReadiness}%
+                  </dd>
+                </div>
+                <div className="px-2 sm:px-4">
+                  <dt className="truncate text-[11px] font-medium text-ink-muted sm:text-xs">รอสอบ</dt>
+                  <dd className="mt-0.5 font-mono text-base font-bold text-ink sm:text-xl">
+                    {stats.totalUpcoming} <span className="text-xs font-normal text-ink-muted">วิชา</span>
+                  </dd>
+                </div>
+              </dl>
             )}
 
             <div className="mb-4 flex items-center justify-between">
@@ -284,20 +283,20 @@ function ExamRow({
   const color = subject ? getSubjectColor(subject.color) : null;
 
   return (
-    <li className="flex flex-col gap-4 rounded-xl border border-line-strong bg-sheet p-4 shadow-[0_12px_28px_-22px_rgba(15,23,42,0.12)] sm:flex-row sm:gap-5 sm:p-5">
+    <li className="flex flex-row items-start gap-3.5 rounded-2xl border border-line bg-sheet p-3.5 shadow-[0_12px_28px_-22px_rgba(15,23,42,0.1)] sm:gap-5 sm:p-5">
       {/* countdown */}
       <div
         className={cn(
-          "flex shrink-0 items-center justify-center gap-3 rounded-xl border px-4 py-3 sm:w-24 sm:flex-col sm:gap-0 sm:py-4",
+          "flex w-16 shrink-0 flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center sm:w-24 sm:px-4 sm:py-4",
           urgencyStyle(days)
         )}
       >
         {days === 0 ? (
-          <span className="text-xl font-bold">วันนี้</span>
+          <span className="text-base font-bold sm:text-xl">วันนี้</span>
         ) : (
           <>
-            <span className="font-mono text-4xl leading-none font-semibold">{Math.abs(days)}</span>
-            <span className="text-xs font-medium opacity-85 sm:mt-1.5">{days > 0 ? "วันที่เหลือ" : "วันที่แล้ว"}</span>
+            <span className="font-mono text-2xl leading-none font-bold sm:text-4xl sm:font-semibold">{Math.abs(days)}</span>
+            <span className="mt-1 text-[10px] font-medium opacity-85 sm:mt-1.5 sm:text-xs">{days > 0 ? "วันที่เหลือ" : "วันที่แล้ว"}</span>
           </>
         )}
       </div>

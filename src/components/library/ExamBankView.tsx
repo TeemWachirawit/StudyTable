@@ -104,14 +104,14 @@ export function ExamBankView() {
         <div
           role="group"
           aria-label="กรองหมวดคลังข้อสอบ"
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           <button
             type="button"
             aria-pressed={category === "all"}
             onClick={() => setCategory("all")}
             className={cn(
-              "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
+              "shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
               category === "all"
                 ? "border-ink bg-ink text-sheet shadow-2xs"
                 : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-ink"
@@ -128,7 +128,7 @@ export function ExamBankView() {
                 aria-pressed={active}
                 onClick={() => setCategory(cat.id)}
                 className={cn(
-                  "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  "shrink-0 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
                   active
                     ? cn(cat.badgeClass, "shadow-2xs")
                     : "border-line bg-paper text-ink-soft hover:border-line-strong hover:text-ink"
