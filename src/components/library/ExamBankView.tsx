@@ -185,30 +185,29 @@ export function ExamBankView() {
           {filteredSubjects.map((subject) => {
             const color = getSubjectColor(subject.color);
             const catMeta = EXAM_BANK_CATEGORIES.find((c) => c.id === subject.category);
-            const doneCount = subject.papers.filter((p) => logByPaperId.has(p.id)).length;
 
             return (
               <section
                 key={subject.id}
                 aria-labelledby={`exam-subject-${subject.id}`}
-                className="space-y-4 py-8 first:pt-0 last:pb-0"
+                className="space-y-4 py-6 first:pt-0 last:pb-0 sm:py-8"
               >
                 {/* Subject Row Header */}
-                <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
-                  <div className="flex min-w-0 items-start gap-3">
+                <div className="flex flex-col justify-between gap-2.5 lg:flex-row lg:items-end lg:gap-3">
+                  <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
                     <span
-                      className={cn("mt-1 h-8 w-1.5 shrink-0 rounded-full", color.solidClass)}
+                      className={cn("mt-1 h-7 w-1.5 shrink-0 rounded-full sm:h-8", color.solidClass)}
                       style={color.solidStyle}
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xl leading-none select-none" aria-hidden="true">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span className="text-lg leading-none select-none sm:text-xl" aria-hidden="true">
                           {subject.emoji}
                         </span>
                         <h2
                           id={`exam-subject-${subject.id}`}
-                          className="font-display text-lg font-bold text-ink sm:text-xl"
+                          className="font-display text-base font-bold text-ink sm:text-xl"
                         >
                           {subject.name}
                         </h2>
@@ -226,37 +225,35 @@ export function ExamBankView() {
                           {subject.code}
                         </span>
                       </div>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-muted">
-                        <span className="text-ink-soft">{subject.description}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1 font-mono">
+                      <p className="mt-1 text-xs leading-relaxed text-ink-soft">{subject.description}</p>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-ink-muted sm:text-xs">
+                        <span className="inline-flex items-center gap-1">
                           <Clock className="h-3 w-3" /> {subject.durationMinutes} นาที
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono">
+                        <span>
                           {subject.questionCount} ({subject.maxScore} คะแนน)
                         </span>
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center gap-2 pl-4 sm:pl-0">
-                    <span className="font-mono text-xs font-semibold text-ink-muted">
-                      ทำแล้ว <strong className="text-ink">{doneCount}</strong>/{subject.papers.length} ชุด
-                    </span>
-                    {subject.resourceLinks.slice(0, 2).map((res) => (
-                      <a
-                        key={res.url}
-                        href={res.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-line bg-sheet px-2.5 py-1 text-[11px] font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
-                      >
-                        {res.label}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    ))}
-                  </div>
+                  {subject.resourceLinks.length > 0 && (
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
+                      {subject.resourceLinks.slice(0, 2).map((res) => (
+                        <a
+                          key={res.url}
+                          href={res.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-line bg-sheet px-2.5 py-1 text-[11px] font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+                        >
+                          {res.label}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Exam Cards Row */}

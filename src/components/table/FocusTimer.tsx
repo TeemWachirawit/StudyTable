@@ -511,7 +511,7 @@ export function FocusTimer({
           ) : (
             <div className="mt-5 grid items-center gap-6 lg:grid-cols-[1.25fr_1fr]">
               {/* Left: Subject selector + presets */}
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 <div>
                   <label
                     htmlFor="focus-subject-select"
@@ -519,12 +519,12 @@ export function FocusTimer({
                   >
                     กำลังอ่านวิชา
                   </label>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <select
                       id="focus-subject-select"
                       value={activeSubject.id}
                       onChange={(e) => handleSubjectChange(e.target.value)}
-                      className="h-10 min-w-[200px] flex-1 rounded-xl border border-line-strong bg-paper px-3 text-sm font-semibold text-ink transition-colors focus:border-terracotta focus:bg-sheet focus:outline-none"
+                      className="h-10 w-full min-w-0 rounded-xl border border-line-strong bg-paper px-3 text-base font-semibold text-ink transition-colors focus:border-terracotta focus:bg-sheet focus:outline-none sm:flex-1 sm:text-sm"
                     >
                       {subjects.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -535,7 +535,7 @@ export function FocusTimer({
                     </select>
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs font-semibold",
+                        "inline-flex shrink-0 items-center self-start rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold sm:self-auto sm:py-2",
                         color.blockClass
                       )}
                       style={color.blockStyle}
@@ -617,7 +617,7 @@ export function FocusTimer({
               </div>
 
               {/* Right: Clock readout & controls (flattened divider instead of nested card) */}
-              <div className="flex flex-col items-center justify-center border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+              <div className="flex min-w-0 flex-col items-center justify-center border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
                 <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
                   <span
                     className="h-2 w-2 rounded-full bg-ink-muted/50"
