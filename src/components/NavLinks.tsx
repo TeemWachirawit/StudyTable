@@ -233,13 +233,28 @@ export function NavbarStatusOrCta() {
       <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap lg:gap-2">
         <Link
           href="/signin"
-          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "px-2.5 lg:px-3.5")}
+          className={cn(
+            buttonVariants({ variant: "default", size: "sm" }),
+            "px-3 text-xs sm:hidden"
+          )}
+        >
+          เข้าสู่ระบบ
+        </Link>
+        <Link
+          href="/signin"
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "sm" }),
+            "hidden sm:inline-flex sm:px-2.5 lg:px-3.5"
+          )}
         >
           เข้าสู่ระบบ
         </Link>
         <Link
           href="/signup"
-          className={cn(buttonVariants({ variant: "default", size: "sm" }), "px-2.5 lg:px-3.5")}
+          className={cn(
+            buttonVariants({ variant: "default", size: "sm" }),
+            "hidden sm:inline-flex sm:px-2.5 lg:px-3.5"
+          )}
         >
           สมัครสมาชิก
         </Link>

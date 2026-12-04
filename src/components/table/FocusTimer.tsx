@@ -369,11 +369,11 @@ export function FocusTimer({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <div
                 role="group"
                 aria-label="โหมดจับเวลา"
-                className="flex items-center gap-1 rounded-xl border border-line bg-paper p-1 text-xs"
+                className="flex items-center gap-1 rounded-xl bg-paper-deep/80 p-1 text-xs"
               >
                 <button
                   type="button"
@@ -382,12 +382,13 @@ export function FocusTimer({
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition-colors",
                     mode === "countdown"
-                      ? "border border-line bg-sheet text-ink shadow-2xs"
+                      ? "bg-sheet text-ink shadow-xs"
                       : "text-ink-soft hover:text-ink"
                   )}
                 >
-                  <Hourglass className="h-3.5 w-3.5 text-terracotta" />
-                  โฟกัส (นับถอยหลัง)
+                  <Hourglass className="h-3.5 w-3.5 shrink-0 text-terracotta" />
+                  <span className="sm:hidden">นับถอยหลัง</span>
+                  <span className="hidden sm:inline">โฟกัส (นับถอยหลัง)</span>
                 </button>
                 <button
                   type="button"
@@ -396,12 +397,13 @@ export function FocusTimer({
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition-colors",
                     mode === "stopwatch"
-                      ? "border border-line bg-sheet text-ink shadow-2xs"
+                      ? "bg-sheet text-ink shadow-xs"
                       : "text-ink-soft hover:text-ink"
                   )}
                 >
-                  <Timer className="h-3.5 w-3.5 text-sage" />
-                  จับเวลาเดินหน้า
+                  <Timer className="h-3.5 w-3.5 shrink-0 text-sage" />
+                  <span className="sm:hidden">เดินหน้า</span>
+                  <span className="hidden sm:inline">จับเวลาเดินหน้า</span>
                 </button>
               </div>
 

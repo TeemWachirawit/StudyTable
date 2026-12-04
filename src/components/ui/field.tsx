@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "h-10 w-full rounded-lg border border-line-strong bg-sheet px-3 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/25";
+  "h-10 w-full rounded-lg border border-line-strong bg-sheet px-3 text-base text-ink placeholder:text-ink-muted focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/25 sm:text-sm";
 
 export const textareaClass = cn(inputClass, "h-auto min-h-20 py-2 leading-relaxed");
 

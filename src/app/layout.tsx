@@ -59,7 +59,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-screen flex-col pb-16 md:pb-0 selection:bg-terracotta-tint selection:text-terracotta-deep">
+      <body className="flex min-h-screen flex-col pb-24 md:pb-0 selection:bg-terracotta-tint selection:text-terracotta-deep">
         <Providers>
           <Navbar />
           <div className="flex-1">{children}</div>

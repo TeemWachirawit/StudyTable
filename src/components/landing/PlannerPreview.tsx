@@ -83,7 +83,7 @@ export function PlannerPreview({
       aria-label="ตัวอย่างตารางอ่านหนังสือรายสัปดาห์"
       role="img"
     >
-      <div className="flex items-center justify-between border-b border-line bg-sheet px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-sheet px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-terracotta" />
           <span className="text-sm font-semibold text-ink">{headerTitle}</span>
@@ -93,8 +93,9 @@ export function PlannerPreview({
         </span>
       </div>
 
+      <div className="overflow-x-auto">
       <div
-        className="grid text-[11px]"
+        className="grid min-w-[500px] text-[11px]"
         style={{
           gridTemplateColumns: "3rem repeat(7, minmax(0, 1fr))",
           gridTemplateRows: `2rem repeat(${hours.length}, 2.65rem)`,
@@ -162,6 +163,7 @@ export function PlannerPreview({
             )}
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

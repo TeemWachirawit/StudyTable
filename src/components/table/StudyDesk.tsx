@@ -410,7 +410,7 @@ function SubjectPanel({
         }}
       >
         <input
-          className={cn(inputClass, "h-9 bg-sheet text-sm placeholder:text-ink-muted/70")}
+          className={cn(inputClass, "h-9 bg-sheet text-base placeholder:text-ink-muted/70 sm:text-sm")}
           placeholder="+ เพิ่มบทเรียนใหม่ในวิชานี้..."
           value={newChapter}
           onChange={(e) => setNewChapter(e.target.value)}
@@ -446,7 +446,7 @@ function SubjectPanel({
                   }}
                 >
                   <input
-                    className={cn(inputClass, "h-8 text-sm")}
+                    className={cn(inputClass, "h-8 text-base sm:text-sm")}
                     value={editingTitle}
                     onChange={(e) => setEditingTitle(e.target.value)}
                     onBlur={() => commitChapterEdit(c.id)}
@@ -484,25 +484,27 @@ function SubjectPanel({
                       </span>
                     )}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingChapterId(c.id);
-                      setEditingTitle(c.title);
-                    }}
-                    className="rounded p-1.5 text-ink-muted opacity-70 transition-opacity hover:bg-paper-deep hover:text-ink hover:opacity-100 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
-                    aria-label={`เปลี่ยนชื่อบท ${c.title}`}
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => dispatch({ type: "deleteChapter", subjectId: subject.id, chapterId: c.id })}
-                    className="rounded p-1.5 text-ink-muted opacity-70 transition-opacity hover:bg-danger-tint hover:text-danger-deep hover:opacity-100 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
-                    aria-label={`ลบบท ${c.title}`}
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingChapterId(c.id);
+                        setEditingTitle(c.title);
+                      }}
+                      className="rounded-lg p-2 text-ink-muted opacity-75 transition-opacity hover:bg-paper-deep hover:text-ink hover:opacity-100 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                      aria-label={`เปลี่ยนชื่อบท ${c.title}`}
+                    >
+                      <Pencil className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => dispatch({ type: "deleteChapter", subjectId: subject.id, chapterId: c.id })}
+                      className="rounded-lg p-2 text-ink-muted opacity-75 transition-opacity hover:bg-danger-tint hover:text-danger-deep hover:opacity-100 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+                      aria-label={`ลบบท ${c.title}`}
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
                 </>
               )}
             </li>

@@ -605,7 +605,7 @@ export function PlannerBoard() {
                 aria-pressed={active}
                 onClick={() => setMobileDay(i)}
                 className={cn(
-                  "relative flex flex-1 flex-col items-center rounded-lg py-1.5 text-xs font-semibold transition-colors",
+                  "relative flex min-h-10 flex-1 flex-col items-center justify-center rounded-lg py-1.5 text-xs font-semibold transition-colors",
                   active ? "bg-terracotta text-sheet" : "text-ink-soft hover:bg-paper-deep"
                 )}
               >
@@ -637,7 +637,7 @@ export function PlannerBoard() {
         {/* Mobile & iPad Portrait Single-Day View */}
         {mobileDay !== "all" && (
           <div className="mb-4 overflow-hidden rounded-xl border border-line-strong bg-sheet shadow-xs lg:hidden">
-            <div className="flex items-center justify-between border-b border-line bg-paper px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper px-3.5 py-2.5 sm:px-4">
               <span className="text-sm font-bold text-ink">
                 วัน{visibleDays[0].name}
                 {visibleDays[0].index === today && (
@@ -650,12 +650,14 @@ export function PlannerBoard() {
                 <Button
                   size="sm"
                   variant="outline"
+                  className="h-8 px-2.5 text-xs"
                   onClick={() => openNew(visibleDays[0].index, 9, "class")}
                 >
-                  <GraduationCap className="h-3.5 w-3.5 text-terracotta" /> +คาบเรียน
+                  <GraduationCap className="h-3.5 w-3.5 text-terracotta" /> +เรียน
                 </Button>
                 <Button
                   size="sm"
+                  className="h-8 px-2.5 text-xs"
                   onClick={() => openNew(visibleDays[0].index, 18, "study")}
                 >
                   <BookOpen className="h-3.5 w-3.5" /> +อ่าน

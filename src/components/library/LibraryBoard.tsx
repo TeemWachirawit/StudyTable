@@ -282,7 +282,7 @@ export function LibraryBoard() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ค้นหาวิชาหรือชื่อบท เช่น แคลคูลัส, TGAT..."
               aria-label="ค้นหาวิชาหรือบทเรียนในคลัง"
-              className={cn(inputClass, "h-9 pl-9 pr-8 text-sm")}
+              className={cn(inputClass, "h-10 pl-9 pr-8 text-base sm:h-9 sm:text-sm")}
             />
             {query && (
               <button

@@ -516,13 +516,13 @@ export function DashboardBoard() {
             {activeTab === "schedule" && (
               <div className="space-y-5">
                 <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0">
                     {/* Day filters */}
                     <button
                       type="button"
                       onClick={() => setDayFilter("all")}
                       className={cn(
-                        "rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+                        "shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors",
                         dayFilter === "all"
                           ? "border-terracotta bg-terracotta text-sheet"
                           : "border-line bg-paper text-ink-soft hover:text-ink"
@@ -536,7 +536,7 @@ export function DashboardBoard() {
                         type="button"
                         onClick={() => setDayFilter(idx)}
                         className={cn(
-                          "rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
+                          "shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
                           dayFilter === idx
                             ? "border-terracotta bg-terracotta-tint font-semibold text-terracotta-deep"
                             : "border-line bg-paper text-ink-soft hover:text-ink"

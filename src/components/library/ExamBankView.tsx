@@ -148,7 +148,7 @@ export function ExamBankView() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ค้นหาวิชาหรือชุดข้อสอบ เช่น TGAT2, ฟิสิกส์..."
             aria-label="ค้นหาวิชาในคลังข้อสอบ"
-            className={cn(inputClass, "h-9 pl-9 pr-8 text-sm")}
+            className={cn(inputClass, "h-10 pl-9 pr-8 text-base sm:h-9 sm:text-sm")}
           />
           {query && (
             <button
